@@ -37,6 +37,18 @@ python _src/build.py website
 Lalu buka `website/index.html` di browser dan periksa halaman yang disentuh. Hasil build
 di `website/` ikut di-commit: itulah yang dikirim `deploy.yml` ke server.
 
+## Repo ini publik
+
+Semua yang di-commit terbaca siapa pun, termasuk setelah dihapus dari commit berikutnya,
+begitu juga log Actions dan artifact. Jadi isi form pengunjung, nomor dan email pribadi,
+data pelanggan, dan nilai rahasia tidak boleh masuk ke berkas `_src/`, `website/`, skrip,
+maupun komentar. Email dan nomor bisnis yang memang tampil di situs tidak masalah.
+
+Kalau ada yang perlu dicadangkan dan isinya data pribadi, tempatnya di repo
+`Marlblue/automation` yang private. Secret GitHub tetap rahasia, dan pull request dari
+fork tidak mendapat secret. Kalau sebuah kunci sempat ter-commit, cabut atau ganti dulu di
+layanan asalnya: menghapus berkasnya saja tidak cukup.
+
 ## Data yang masih menunggu client
 
 - Nomor WhatsApp belum ada; tombol CTA masih memakai form `mailto:`.
