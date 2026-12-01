@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: Marlblue/website-ops/actions/cek-domain@8f016c53f902557e42072b93b2a7dfe99fcc4703 # main
+      - uses: Marlblue/website-ops/actions/cek-domain@3c030d4b6710836faf247855949b80da9a4389db # main
         with:
           domain: arasinusa.co.id
           uji: ${{ inputs.uji }}
