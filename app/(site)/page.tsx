@@ -5,6 +5,8 @@ import KontakSection from "@/components/KontakSection";
 import QuoteLink from "@/components/QuoteLink";
 import Slider from "@/components/Slider";
 import ToolsCarousel from "@/components/ToolsCarousel";
+import { serializeJsonLd } from "@/lib/artikel";
+import { faq } from "@/lib/faq";
 import { getLatestArticles } from "@/lib/sanity/queries";
 
 // Tiga artikel terbaru dari Sanity ikut diperbarui tanpa build ulang.
@@ -20,7 +22,7 @@ export default async function Beranda() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-[#00122E] text-white">
-        <img src="/assets/img/hero-pabrik.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" fetchPriority="high" />
+        <img src="/assets/img/hero-robot-gantri.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#00122E]/55 via-[#001F4B]/50 to-[#00122E]/85" />
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(0,18,46,.55),transparent_70%)]" />
         <div className="wrap py-20 md:py-28 lg:py-32 text-center [text-shadow:0_2px_14px_rgba(0,18,46,.55)]">
@@ -32,7 +34,7 @@ export default async function Beranda() {
           <p className="mt-6 text-base md:text-lg font-semibold text-white">Engineering · Machining · Precision Tools · Fabrication · General Supply</p>
           <p className="mt-4 text-base md:text-lg leading-relaxed text-[#C9D3E3] max-w-2xl mx-auto">ARASI mendukung kebutuhan manufaktur melalui pengadaan komponen dan perlengkapan industri, perancangan dan pembuatan peralatan produksi, serta integrasi sistem otomasi sesuai kebutuhan operasional pabrik.</p>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a className="btn btn-primary w-full sm:w-auto sm:min-w-[13rem]" href="#kontak">Diskusikan Proyek</a>
+            <Link className="btn btn-primary w-full sm:w-auto sm:min-w-[13rem]" href="/hubungi">Diskusikan Proyek</Link>
             <Link className="btn btn-light w-full sm:w-auto sm:min-w-[13rem]" href="/portofolio">Lihat Portofolio</Link>
           </div>
         </div>
@@ -457,44 +459,29 @@ export default async function Beranda() {
             </p>
           </div>
           <div className="lg:col-span-8 border-t border-[#D5DCE5] divide-y divide-[#D5DCE5]">
-            <details className="group py-5">
-              <summary className="flex items-start justify-between gap-6 cursor-pointer list-none">
-                <h3 className="font-bold text-lg text-[#001F4B] leading-snug">Bagaimana alur awal jika pabrik kami ingin memesan jig atau mesin custom?</h3>
-                <span className="material-symbols-outlined text-[#001F4B] transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
-              </summary>
-              <p className="body mt-3 max-w-[65ch]">Kirim gambar teknik (2D CAD / 3D model) atau sampel komponen. Tim engineer kami mengkaji kebutuhan proses dan fungsi clamping, lalu mengajukan konsep desain 3D beserta estimasi biaya dan durasi pengerjaan sebelum produksi disetujui.</p>
-            </details>
-            <details className="group py-5">
-              <summary className="flex items-start justify-between gap-6 cursor-pointer list-none">
-                <h3 className="font-bold text-lg text-[#001F4B] leading-snug">Berapa toleransi dan material yang biasa digunakan?</h3>
-                <span className="material-symbols-outlined text-[#001F4B] transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
-              </summary>
-              <p className="body mt-3 max-w-[65ch]">Toleransi pengerjaan hingga ±0.01 mm, tergantung fungsi part dan material. Material disesuaikan dengan beban dan keausan, misalnya baja perkakas SKD11, S45C/S50C, aluminium 6061/7075, dan POM untuk bagian yang tidak boleh menggores, ditambah perlakuan panas atau hard-chrome bila perlu.</p>
-            </details>
-            <details className="group py-5">
-              <summary className="flex items-start justify-between gap-6 cursor-pointer list-none">
-                <h3 className="font-bold text-lg text-[#001F4B] leading-snug">Apakah tim ARASI bisa survei langsung ke pabrik kami?</h3>
-                <span className="material-symbols-outlined text-[#001F4B] transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
-              </summary>
-              <p className="body mt-3 max-w-[65ch]">Ya. Tim engineer bisa dijadwalkan ke kawasan industri Cikarang (GIIC, EJIP, MM2100, Jababeka), Karawang (KIIC, Suryacipta), Bekasi, dan Jabodetabek untuk pengukuran stasiun kerja dan diskusi spesifikasi.</p>
-            </details>
-            <details className="group py-5">
-              <summary className="flex items-start justify-between gap-6 cursor-pointer list-none">
-                <h3 className="font-bold text-lg text-[#001F4B] leading-snug">Bagaimana pengujian sebelum serah terima?</h3>
-                <span className="material-symbols-outlined text-[#001F4B] transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
-              </summary>
-              <p className="body mt-3 max-w-[65ch]">Setiap jig dan sistem otomasi diuji di workshop: verifikasi dimensi, uji fungsi siklus pneumatik dan sensor, lalu diserahkan bersama laporan inspeksi dimensi.</p>
-            </details>
-            <details className="group py-5">
-              <summary className="flex items-start justify-between gap-6 cursor-pointer list-none">
-                <h3 className="font-bold text-lg text-[#001F4B] leading-snug">Apakah ARASI juga melayani suku cadang dan modifikasi sistem yang sudah ada?</h3>
-                <span className="material-symbols-outlined text-[#001F4B] transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
-              </summary>
-              <p className="body mt-3 max-w-[65ch]">Ya. Kami menyediakan suku cadang seperti silinder pneumatik, linear guide, servo motor, dan sensor, sekaligus melayani retrofit mesin lama, perpanjangan conveyor, dan penambahan poka-yoke di lini yang sudah berjalan.</p>
-            </details>
+            {faq.map((t) => (
+              <details key={t.q} className="group py-5">
+                <summary className="flex items-start justify-between gap-6 cursor-pointer list-none">
+                  <h3 className="font-bold text-lg text-[#001F4B] leading-snug">{t.q}</h3>
+                  <span className="material-symbols-outlined text-[#001F4B] transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+                </summary>
+                <p className="body mt-3 max-w-[65ch]">{t.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
+      <script
+        type="application/ld+json"
+        // Teks FAQ dari lib/faq.ts, bukan isian pengunjung; serializeJsonLd tetap meng-escape "<".
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faq.map((t) => ({ "@type": "Question", name: t.q, acceptedAnswer: { "@type": "Answer", text: t.a } })),
+          }),
+        }}
+      />
       {artikel.length > 0 && (
         <section className="section" aria-labelledby="artikel-judul">
           <div className="wrap">

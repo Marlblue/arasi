@@ -3,7 +3,7 @@ import KontakSection from "@/components/KontakSection";
 
 export const metadata: Metadata = {
   title: "Tentang Kami",
-  description: "Profil, visi misi, legalitas, fasilitas mesin, serta alamat kantor dan workshop PT Arasi Nusantara Perkasa di Cikarang Selatan.",
+  description: "Profil, visi misi, fasilitas mesin, serta alamat kantor dan workshop PT Arasi Nusantara Perkasa di Cikarang Selatan.",
 };
 
 export default function TentangKami() {
@@ -70,40 +70,7 @@ export default function TentangKami() {
           </div>
         </div>
       </section>
-      <section className="section bg-paper-2" aria-labelledby="legal-judul">
-        <div className="wrap grid lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4">
-            <h2 id="legal-judul" className="h-section">Legalitas usaha</h2>
-            <p className="lede">Identitas badan usaha untuk kebutuhan vendor registration dan pengadaan.</p>
-          </div>
-          <div className="lg:col-span-8">
-            <dl className="card divide-y divide-[#E6EAF0]">
-              <div className="grid sm:grid-cols-[14rem_1fr] gap-1 px-6 py-5">
-                <dt className="font-semibold text-[#001F4B]">No. AHU</dt>
-                <dd className="text-[17px] font-semibold tabular-nums">AHU-00666562.AH.01.01. Tahun 2021</dd>
-              </div>
-              <div className="grid sm:grid-cols-[14rem_1fr] gap-1 px-6 py-5">
-                <dt className="font-semibold text-[#001F4B]">NIB (Nomor Induk Berusaha)</dt>
-                <dd className="text-[17px] font-semibold tabular-nums">0311210014785</dd>
-              </div>
-              <div className="grid sm:grid-cols-[14rem_1fr] gap-1 px-6 py-5">
-                <dt className="font-semibold text-[#001F4B]">SPPKP</dt>
-                <dd className="text-[17px] font-semibold tabular-nums">S-5934/PKP/KPP.220202/2023</dd>
-              </div>
-              <div className="grid sm:grid-cols-[14rem_1fr] gap-1 px-6 py-5">
-                <dt className="font-semibold text-[#001F4B]">NPWP</dt>
-                <dd className="text-[17px] font-semibold tabular-nums">43.981.521.8-413.000</dd>
-              </div>
-            </dl>
-            <p className="body-sm mt-4">
-              Salinan dokumen dapat diminta melalui{" "}
-              <a className="font-semibold text-[#001F4B] underline underline-offset-4" href="mailto:admin@arasinusa.co.id">admin@arasinusa.co.id</a>
-              .
-            </p>
-          </div>
-        </div>
-      </section>
-      <section id="lokasi" className="section" aria-labelledby="lokasi-judul">
+      <section id="lokasi" className="section bg-paper-2" aria-labelledby="lokasi-judul">
         <div className="wrap">
           <div className="section-head">
             <h2 id="lokasi-judul" className="h-section">Kantor &amp; workshop</h2>

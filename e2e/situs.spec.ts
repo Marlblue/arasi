@@ -65,18 +65,48 @@ async function klikDiskusikan(page: import("@playwright/test").Page) {
   await page.locator("header").getByRole("link", { name: "Diskusikan Proyek" }).filter({ visible: true }).click();
 }
 
-test("Diskusikan Proyek loncat ke form di halaman yang sama", async ({ page }) => {
+test("Diskusikan Proyek di header membuka halaman Hubungi", async ({ page }) => {
   await page.goto("/produk");
   await klikDiskusikan(page);
-  await expect(page).toHaveURL(/\/produk#kontak$/);
-  await expect(page.locator("#kontak")).toBeInViewport();
+  await expect(page).toHaveURL(/\/hubungi$/);
 });
 
-test("Diskusikan Proyek dari halaman tanpa form membuka form beranda", async ({ page }) => {
-  for (const asal of ["/hubungi", "/artikel/tidak-ada"]) {
-    await page.goto(asal);
-    await klikDiskusikan(page);
-    await expect(page, asal).toHaveURL(/\/#kontak$/);
-    await expect(page.locator("#kontak"), asal).toBeInViewport();
-  }
+async function isiForm(page: import("@playwright/test").Page) {
+  const form = page.locator("#kontak form");
+  await form.getByLabel(/Nama lengkap/).fill("Budi Santoso");
+  await form.getByLabel(/Perusahaan/).fill("PT Contoh");
+  await form.getByLabel(/Email kantor/).fill("budi@contoh.co.id");
+  await form.getByLabel(/Telepon/).fill("0812 3456 7890");
+  await form.getByLabel(/Ringkasan kebutuhan/).fill("Jig untuk tiga varian part.");
+  await form.getByRole("button", { name: /Kirim permintaan/ }).click();
+}
+
+test("form konsultasi terkirim ke server dan memberi tahu pengunjung", async ({ page }) => {
+  let dikirim: string | null = null;
+  await page.route("**/api/konsultasi", (route) => {
+    dikirim = route.request().postData();
+    return route.fulfill({ json: { ok: true } });
+  });
+  await page.goto("/produk");
+  await isiForm(page);
+  await expect(page.locator("#kontak [role=status]")).toContainText("sudah kami terima");
+  expect(dikirim).toContain("PT Contoh");
+});
+
+test("form konsultasi gagal: pesan server dan kontak cadangan tampil", async ({ page }) => {
+  await page.route("**/api/konsultasi", (route) =>
+    route.fulfill({ status: 502, json: { ok: false, error: "Pengiriman gagal diproses." } }),
+  );
+  await page.goto("/produk");
+  await isiForm(page);
+  const status = page.locator("#kontak [role=status]");
+  await expect(status).toContainText("Pengiriman gagal diproses.");
+  await expect(status.getByRole("link", { name: "admin@arasinusa.co.id" })).toBeVisible();
+});
+
+test("slider pick to light dimulai dari kondisi sebelum", async ({ page }) => {
+  await page.goto("/portofolio");
+  const slide = page.locator("#pick-to-light .slide").first();
+  await expect(slide.locator(".sl-tag")).toHaveText("Before");
+  await expect(slide.locator("img")).toHaveAttribute("src", /ptl-after\.jpg$/);
 });

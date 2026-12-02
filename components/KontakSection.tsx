@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { EVENT_PENAWARAN, kebutuhanDariUrl, mailtoKontak, type DetailPenawaran } from "@/lib/kontak";
+import { SUBMISSION_ID_FIELD, newSubmissionId } from "@/lib/forms/submission-id";
+import { HONEYPOT_FIELD } from "@/lib/forms/validate";
+import { EVENT_PENAWARAN, kebutuhanDariUrl, kirimKonsultasi, mailtoKontak, type DetailPenawaran } from "@/lib/kontak";
 import { kebutuhan, site } from "@/lib/site";
 
 const tanpaLangganan = () => () => {};
@@ -20,8 +22,12 @@ export default function KontakSection() {
   const [pilihan, setKategori] = useState<string | null>(null);
   const kategori = pilihan ?? dariUrl ?? kebutuhan[0];
   const [pesan, setPesan] = useState("");
-  const [terkirim, setTerkirim] = useState(false);
+  // "email" = Sheet belum dipasang, isi dibuka di aplikasi email pengunjung.
+  const [hasil, setHasil] = useState<"" | "kirim" | "ok" | "email" | "gagal">("");
+  const [galat, setGalat] = useState("");
   const status = useRef<HTMLDivElement>(null);
+  // Satu penanda per isi form: kiriman ulang setelah timeout tidak menulis baris ganda di Sheet.
+  const penanda = useRef("");
 
   useEffect(() => {
     const isi = (e: Event) => {
@@ -34,8 +40,8 @@ export default function KontakSection() {
   }, []);
 
   useEffect(() => {
-    if (terkirim) status.current?.focus();
-  }, [terkirim]);
+    if (hasil && hasil !== "kirim") status.current?.focus();
+  }, [hasil]);
 
   return (
     <section id="kontak" className="section bg-navy on-navy" aria-labelledby="kontak-judul">
@@ -89,21 +95,37 @@ export default function KontakSection() {
         <div className="lg:col-span-7">
           <form
             className="surface bg-white text-[#0F172A] rounded-lg p-6 md:p-8 grid gap-5"
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
               const form = e.currentTarget;
-              if (!form.reportValidity()) return;
+              if (!form.reportValidity() || hasil === "kirim") return;
               const d = new FormData(form);
-              const ambil = (k: string) => String(d.get(k) ?? "");
-              window.location.href = mailtoKontak({
-                nama: ambil("nama"),
-                perusahaan: ambil("perusahaan"),
-                email: ambil("email"),
-                telepon: ambil("telepon"),
-                kategori,
-                pesan,
-              });
-              setTerkirim(true);
+              d.set("kategori", kategori);
+              d.set("pesan", pesan);
+              penanda.current ||= newSubmissionId();
+              d.set(SUBMISSION_ID_FIELD, penanda.current);
+              setHasil("kirim");
+              const jawab = await kirimKonsultasi(d);
+              if (jawab.ok) {
+                form.reset();
+                setPesan("");
+                penanda.current = "";
+                setHasil("ok");
+              } else if (jawab.belumSiap) {
+                const ambil = (k: string) => String(d.get(k) ?? "");
+                window.location.href = mailtoKontak({
+                  nama: ambil("nama"),
+                  perusahaan: ambil("perusahaan"),
+                  email: ambil("email"),
+                  telepon: ambil("telepon"),
+                  kategori,
+                  pesan,
+                });
+                setHasil("email");
+              } else {
+                setGalat(jawab.pesan);
+                setHasil("gagal");
+              }
             }}
           >
             <div>
@@ -141,7 +163,7 @@ export default function KontakSection() {
                   type="tel"
                   inputMode="tel"
                   autoComplete="tel"
-                  pattern="[0-9+()\-\s]{8,20}"
+                  pattern="[0-9+\(\)\s\-]{8,20}"
                   placeholder="08xx xxxx xxxx"
                   required
                 />
@@ -169,21 +191,35 @@ export default function KontakSection() {
                 placeholder="Proses, part, material, jumlah, atau masalah yang ingin diselesaikan."
               />
             </div>
-            <div className="form-status ok" ref={status} role="status" tabIndex={-1} hidden={!terkirim}>
-              Aplikasi email Anda sedang dibuka dengan pesan yang sudah terisi. Kalau tidak terbuka, kirim langsung ke{" "}
-              <a className="underline font-semibold" href={`mailto:${site.email}`}>
-                {site.email}
-              </a>{" "}
-              atau telepon {site.phone}.
+            {/* Jebakan bot: tersembunyi dari pengunjung dan pembaca layar. */}
+            <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+            <div
+              className={`form-status ${hasil === "gagal" ? "err" : "ok"}`}
+              ref={status}
+              role="status"
+              tabIndex={-1}
+              hidden={!hasil || hasil === "kirim"}
+            >
+              {hasil === "ok" && "Terima kasih, permintaan Anda sudah kami terima. Tim kami akan segera menghubungi Anda."}
+              {hasil === "email" && "Aplikasi email Anda sedang dibuka dengan pesan yang sudah terisi. Kalau tidak terbuka, kirim langsung ke "}
+              {hasil === "gagal" && `${galat} Bisa juga kirim langsung ke `}
+              {(hasil === "email" || hasil === "gagal") && (
+                <>
+                  <a className="underline font-semibold" href={`mailto:${site.email}`}>
+                    {site.email}
+                  </a>{" "}
+                  atau telepon {site.phone}.
+                </>
+              )}
             </div>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-              <button className="btn btn-primary" type="submit">
+              <button className="btn btn-primary" type="submit" disabled={hasil === "kirim"}>
                 <span className="material-symbols-outlined" aria-hidden="true">
                   send
                 </span>
-                Kirim permintaan
+                {hasil === "kirim" ? "Mengirim..." : "Kirim permintaan"}
               </button>
-              <p className="body-sm">Tombol ini membuka aplikasi email Anda dengan pesan yang sudah terisi.</p>
+              <p className="body-sm">Permintaan langsung diterima tim engineering kami.</p>
             </div>
           </form>
         </div>

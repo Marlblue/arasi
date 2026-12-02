@@ -92,9 +92,26 @@ Menyiapkan project Sanity (sekali):
 5. Undang penulis di sanity.io/manage > Members, lalu push apa saja ke `main` (atau
    jalankan ulang Deploy) supaya Project ID ikut ter-build.
 
+## Form konsultasi -> Google Sheet + Telegram
+
+Form di bawah setiap halaman (`components/KontakSection.tsx`) dikirim ke `/api/konsultasi`, yang
+meneruskannya ke Apps Script. Apps Script menulis ke tab "Konsultasi" di Sheet tim Arasi lalu
+mengabarkan lead ke grup Telegram mereka. Langkah pasang lengkap ada di bagian atas
+`scripts/apps-script/konsultasi-form.gs`.
+
+Env aplikasi Node.js di cPanel (dan `.env.local` untuk mencoba di laptop):
+
+```
+KONSULTASI_SCRIPT_URL=https://script.google.com/macros/s/.../exec
+FORMS_SHARED_SECRET=...   # sama persis dengan Script Property SHARED_SECRET
+```
+
+Selama `KONSULTASI_SCRIPT_URL` kosong, form membuka aplikasi email pengunjung (`mailto:`).
+Token bot dan chat ID Telegram disimpan di Script Properties, tidak di repo ini. Kiriman dari
+`pnpm dev` ikut masuk ke Sheet dan Telegram yang sungguhan.
+
 Backup: `.github/workflows/sanity-backup.yml` menyalin dokumen setiap hari jam 03.30 WIB
-(disimpan 90 hari) dan gambarnya tiap tanggal 1 (35 hari). Workflow ini diam selama
-Project ID belum diisi. Cara memulihkan sama dengan README nawwaf_friends, bagian Backup.
+(disimpan 90 hari) dan gambarnya tiap tanggal 1 (35 hari). Cara memulihkan sama dengan README nawwaf_friends, bagian Backup.
 
 ## Deploy
 

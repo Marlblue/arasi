@@ -193,6 +193,7 @@ a.card:hover .media img, .card-hover:hover .media img { transform: scale(1.03); 
 .form-status { font-size: .9375rem; line-height: 1.55; border-radius: var(--radius-sm); padding: .875rem 1rem; }
 .form-status[hidden] { display: none; }
 .form-status.ok { background: #ECFDF3; color: #05603A; border: 1px solid #A6E9C3; }
+.form-status.err { background: #FEF3F2; color: #B42318; border: 1px solid #FECDCA; }
 
 /* ---------- Marquee partner ---------- */
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
@@ -429,6 +430,8 @@ figure:hover > .media img { transform: scale(1.04); }
 .slider .slide img { background: transparent; }
 .slider .slide.contain { background: #fff; }
 .slider .slide.contain img { object-fit: contain; }
+/* Video tegak dari ponsel: utuh di atas latar gelap bawaan video, bukan dipotong jadi pita. */
+.slider .slide.contain video { object-fit: contain; }
 .slider .slide.sl-fill img { object-fit: contain; position: relative; z-index: 1; }
 .slider .slide.sl-fill img.sl-bg { position: absolute; z-index: 0; max-width: none; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; filter: blur(18px) brightness(.8); }
 .slider .sl-tag { position: absolute; top: 10px; left: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(0, 31, 75, .85); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .02em; pointer-events: none; }
@@ -447,7 +450,7 @@ figure:hover > .media img { transform: scale(1.04); }
 
 /* ---------- Halaman Hubungi (gaya Linktree) ----------
    Kolom sempit di tengah karena halaman ini kebanyakan dibuka dari ponsel
-   (bio media sosial). */
+   (bio media sosial, tombol "Diskusikan Proyek"). */
 .lt { background: radial-gradient(120% 40% at 50% 0%, #E3EAF5 0%, var(--paper-2) 75%); padding: 2.5rem 1.25rem 4rem; }
 /* minmax(0, 1fr): tanpa ini kolom grid melebar mengikuti lebar asli foto,
    sehingga halaman meluber keluar layar ponsel. */

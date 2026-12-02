@@ -1,33 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { slideTools } from "@/lib/tools";
 
-const slides = [
-  {
-    judul: "Jig Assy Cover DRL",
-    gambar: "/assets/img/jig-assy-cover-drl-in-precision-247741.jpg",
-    alt: "Jig Assy Cover DRL in precision engineering workshop",
-    teks: "Tooling & Fixture presisi tinggi untuk memastikan akurasi posisi cover DRL tanpa risiko goresan pada komponen otomotif. Dirancang dengan toleransi ketat ±0.015 mm yang telah terverifikasi melalui pengukuran CMM.",
-  },
-  {
-    judul: "Folding Pallet",
-    gambar: "/assets/img/workshop-fabrikasi.jpg",
-    alt: "Folding Pallet Logistics & Handling Industrial Fabrication",
-    teks: "Logistics & Handling. Pallet lipat baja struktural tugas berat untuk efisiensi ruang gudang dan proteksi pemindahan material produksi, didukung mekanisme engsel presisi yang kuat dan tahan lama.",
-  },
-  {
-    judul: "Door Plate Trolley",
-    gambar: "/assets/img/workshop-fabrikasi.jpg",
-    alt: "Door Plate Trolley Shop Floor Assembly Material Handling",
-    teks: "Shop Floor Trolley. Troli transfer komponen pelat pintu dengan bantalan pelindung khusus untuk alur kerja antarstasiun yang aman dan ergonomis tanpa risiko goresan pada permukaan benda kerja.",
-  },
-  {
-    judul: "Tools Cabinet",
-    gambar: "/assets/img/tools-cabinet-modular-industrial-storage-workshop-9a33ba.jpg",
-    alt: "Tools Cabinet Modular Industrial Storage Workshop",
-    teks: "Workshop Storage. Lemari partikel perkakas modular dengan sistem penguncian andal serta laci bersekat terorganisir untuk standarisasi lingkungan 5S di area workshop dan fasilitas permesinan pabrik.",
-  },
-];
+const slides = slideTools;
 
 const tombolNav =
   "absolute top-[190px] md:top-[250px] lg:top-[280px] -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-slate-900/80 hover:bg-industrial-red text-white border border-slate-600 hover:border-industrial-red flex items-center justify-center transition-all duration-150 backdrop-blur-xs shadow-xl";
@@ -71,17 +47,33 @@ export default function ToolsCarousel() {
                 aria-label={`${k + 1} dari ${n}`}
               >
                 <div className="relative w-full h-[380px] md:h-[500px] lg:h-[560px] bg-slate-900 overflow-hidden">
-                  <img
-                    alt={s.alt}
-                    className="w-full h-full object-cover object-center"
-                    src={s.gambar}
-                    loading={k === 0 ? undefined : "lazy"}
-                  />
+                  {s.video && k === i ? (
+                    // Hanya slide yang tampil yang memuat videonya; slide lain cukup posternya.
+                    <video
+                      className="w-full h-full object-cover object-center"
+                      src={`/assets/video/${s.video}`}
+                      poster={`/assets/img/${s.gambar}`}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      disablePictureInPicture
+                      aria-label={s.alt}
+                    />
+                  ) : (
+                    <img
+                      alt={s.alt}
+                      className={`w-full h-full object-center ${s.utuh ? "object-contain" : "object-cover"}`}
+                      src={`/assets/img/${s.gambar}`}
+                      loading={k === 0 ? undefined : "lazy"}
+                    />
+                  )}
                   <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-transparent to-black/30" />
                 </div>
                 <div className="p-6 md:p-8 bg-slate-950 border-t border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div className="max-w-3xl">
                     <h3 className="text-xl md:text-2xl font-bold text-white mb-2">{s.judul}</h3>
+                    {s.klien && <p className="text-slate-400 text-body-sm font-semibold mb-2">{s.klien}</p>}
                     <p className="text-slate-300 text-body-sm leading-relaxed">{s.teks}</p>
                   </div>
                   <div className="shrink-0">

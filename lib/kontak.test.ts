@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { kebutuhanDariUrl, mailtoKontak } from "./kontak";
+import { kebutuhanDariUrl, kirimKonsultasi, mailtoKontak } from "./kontak";
 
 test("mailto memuat subjek dan isi form", () => {
   const url = mailtoKontak({
@@ -26,4 +26,17 @@ test("?kebutuhan= hanya menerima pilihan yang ada di form", () => {
   assert.equal(kebutuhanDariUrl("?kebutuhan=Jig%20%26%20Fixture%20Custom"), "Jig & Fixture Custom");
   assert.equal(kebutuhanDariUrl("?kebutuhan=Apa%20saja"), null);
   assert.equal(kebutuhanDariUrl(""), null);
+});
+
+test("kirimKonsultasi menerjemahkan jawaban server", async () => {
+  const jawab = (status: number, body: unknown) => async () => Response.json(body, { status });
+  const isi = new FormData();
+  assert.deepEqual(await kirimKonsultasi(isi, jawab(200, { ok: true })), { ok: true });
+  assert.deepEqual(await kirimKonsultasi(isi, jawab(503, { ok: false, error: "belum-siap" })), { ok: false, belumSiap: true });
+  assert.deepEqual(await kirimKonsultasi(isi, jawab(429, { ok: false, error: "Terlalu banyak." })), { ok: false, pesan: "Terlalu banyak." });
+  const putus = async () => {
+    throw new TypeError("network");
+  };
+  const gagal = await kirimKonsultasi(isi, putus);
+  assert.equal(gagal.ok, false);
 });
