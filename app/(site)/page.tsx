@@ -32,7 +32,7 @@ export default async function Beranda() {
           <p className="mt-6 text-base md:text-lg font-semibold text-white">Engineering · Machining · Precision Tools · Fabrication · General Supply</p>
           <p className="mt-4 text-base md:text-lg leading-relaxed text-[#C9D3E3] max-w-2xl mx-auto">ARASI mendukung kebutuhan manufaktur melalui pengadaan komponen dan perlengkapan industri, perancangan dan pembuatan peralatan produksi, serta integrasi sistem otomasi sesuai kebutuhan operasional pabrik.</p>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Link className="btn btn-primary w-full sm:w-auto sm:min-w-[13rem]" href="/hubungi">Diskusikan Proyek</Link>
+            <a className="btn btn-primary w-full sm:w-auto sm:min-w-[13rem]" href="#kontak">Diskusikan Proyek</a>
             <Link className="btn btn-light w-full sm:w-auto sm:min-w-[13rem]" href="/portofolio">Lihat Portofolio</Link>
           </div>
         </div>

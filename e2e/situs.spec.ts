@@ -57,3 +57,26 @@ test("artikel yang tidak ada membalas 404 dengan kerangka situs", async ({ page 
   await expect(page.locator("h1")).toHaveText("Halaman tidak ditemukan");
   await expect(page.locator("#konten")).toHaveCount(1);
 });
+
+// Di HP tombol header tersembunyi, jadi yang diklik versi di dalam menu.
+async function klikDiskusikan(page: import("@playwright/test").Page) {
+  const header = page.locator("header .header-cta");
+  if (!(await header.isVisible())) await page.locator(".menu-toggle").click();
+  await page.locator("header").getByRole("link", { name: "Diskusikan Proyek" }).filter({ visible: true }).click();
+}
+
+test("Diskusikan Proyek loncat ke form di halaman yang sama", async ({ page }) => {
+  await page.goto("/produk");
+  await klikDiskusikan(page);
+  await expect(page).toHaveURL(/\/produk#kontak$/);
+  await expect(page.locator("#kontak")).toBeInViewport();
+});
+
+test("Diskusikan Proyek dari halaman tanpa form membuka form beranda", async ({ page }) => {
+  for (const asal of ["/hubungi", "/artikel/tidak-ada"]) {
+    await page.goto(asal);
+    await klikDiskusikan(page);
+    await expect(page, asal).toHaveURL(/\/#kontak$/);
+    await expect(page.locator("#kontak"), asal).toBeInViewport();
+  }
+});

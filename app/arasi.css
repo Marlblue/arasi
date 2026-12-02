@@ -447,7 +447,7 @@ figure:hover > .media img { transform: scale(1.04); }
 
 /* ---------- Halaman Hubungi (gaya Linktree) ----------
    Kolom sempit di tengah karena halaman ini kebanyakan dibuka dari ponsel
-   (bio media sosial, tombol "Diskusikan Proyek"). */
+   (bio media sosial). */
 .lt { background: radial-gradient(120% 40% at 50% 0%, #E3EAF5 0%, var(--paper-2) 75%); padding: 2.5rem 1.25rem 4rem; }
 /* minmax(0, 1fr): tanpa ini kolom grid melebar mengikuti lebar asli foto,
    sehingga halaman meluber keluar layar ponsel. */

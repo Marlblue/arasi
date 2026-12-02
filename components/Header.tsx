@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { nav, solusiSub } from "@/lib/site";
 
 function aktif(pathname: string, href: string) {
@@ -12,6 +12,7 @@ function aktif(pathname: string, href: string) {
 
 export default function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const [buka, setBuka] = useState(false);
   const [subBuka, setSubBuka] = useState(false);
   const tombol = useRef<HTMLButtonElement>(null);
@@ -42,6 +43,19 @@ export default function Header() {
   }, [buka]);
 
   const tutup = () => setBuka(false);
+
+  // "Diskusikan Proyek" langsung ke form kontak, bukan ke /hubungi: form ada di bawah
+  // semua halaman menu, jadi pengunjung tidak perlu pindah halaman dan kehilangan konteks.
+  // /hubungi dan 404 tidak punya form, maka diarahkan ke form di beranda.
+  const keForm = nav.some((n) => aktif(pathname, n.href)) ? "#kontak" : "/#kontak";
+  const diskusikan = (e: MouseEvent<HTMLAnchorElement>) => {
+    tutup();
+    // 404 di bawah /artikel/ lolos cek pathname di atas, padahal tidak punya form.
+    if (keForm === "#kontak" && !document.getElementById("kontak")) {
+      e.preventDefault();
+      router.push("/#kontak");
+    }
+  };
 
   return (
     <header className="site-header">
@@ -80,7 +94,7 @@ export default function Header() {
           )}
         </nav>
         <div className="flex items-center gap-2">
-          <Link className="btn btn-primary btn-sm header-cta" href="/hubungi">
+          <Link className="btn btn-primary btn-sm header-cta" href={keForm} onClick={diskusikan}>
             Diskusikan Proyek
           </Link>
           <button
@@ -153,7 +167,7 @@ export default function Header() {
               </Link>
             ),
           )}
-          <Link className="btn btn-primary btn-block mt-5" href="/hubungi" onClick={tutup}>
+          <Link className="btn btn-primary btn-block mt-5" href={keForm} onClick={diskusikan}>
             Diskusikan Proyek
           </Link>
         </div>
