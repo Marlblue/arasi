@@ -27,7 +27,9 @@ export default function Hubungi() {
             {site.whatsapp && (
               <li>
                 <a className="lt-row lt-row-main" href={waLink("Halo ARASI, saya ingin konsultasi proyek.")} target="_blank" rel="noopener noreferrer">
-                  <span className="lt-ico material-symbols-outlined" aria-hidden="true">chat</span>
+                  <span className="lt-ico" aria-hidden="true">
+                  <span className="material-symbols-outlined">chat</span>
+                </span>
                   <span>Chat WhatsApp</span>
                   <span className="material-symbols-outlined" aria-hidden="true">chevron_right</span>
                 </a>
@@ -35,7 +37,9 @@ export default function Hubungi() {
             )}
             <li>
               <Link className="lt-row" href="/">
-                <span className="lt-ico material-symbols-outlined" aria-hidden="true">language</span>
+                <span className="lt-ico" aria-hidden="true">
+                  <span className="material-symbols-outlined">language</span>
+                </span>
                 <span>Website arasinusa.co.id</span>
                 <span className="material-symbols-outlined" aria-hidden="true">chevron_right</span>
               </Link>
