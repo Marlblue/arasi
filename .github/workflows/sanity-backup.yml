@@ -1,7 +1,7 @@
 name: Sanity backup
 
-# Berkas ini sama persis di nawwaf_friends, kalih-signature, sdbi, dan arasi (kecuali label grup dan
-# syarat project ID di bawah); ubah semuanya bersamaan.
+# Berkas ini sama persis di nawwaf_friends, kalih-signature, sdbi, dan arasi (kecuali label grup);
+# ubah semuanya bersamaan.
 #
 # Dokumen (artikel dan metadata gambar) disalin setiap hari ke NDJSON, disimpan 90
 # hari. Berkas gambarnya sebulan sekali (tanggal 1), disimpan 35 hari, jadi yang
@@ -28,8 +28,6 @@ permissions:
 
 jobs:
   backup:
-    # Selama project Sanity arasi belum dibuat, tidak ada yang dicadangkan.
-    if: vars.NEXT_PUBLIC_SANITY_PROJECT_ID != ''
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
