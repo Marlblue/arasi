@@ -100,11 +100,10 @@ di server Linux karena situs ini tidak memakai paket berbinary (sharp sengaja ti
 
 ## Pemantauan
 
-Memakai action dari `Marlblue/website-ops`:
-
-- [`uptime.yml`](.github/workflows/uptime.yml): cek situs hidup tiap 30 menit
-- [`domain.yml`](.github/workflows/domain.yml): pengingat masa berlaku domain
-- [`cek-link.yml`](.github/workflows/cek-link.yml): link dan gambar rusak, tiap Senin
+Cek situs hidup (tiap 15 menit), link dan gambar rusak, serta masa berlaku domain
+dijalankan dari repo [`Marlblue/website-ops`](https://github.com/Marlblue/website-ops),
+bersama tiga situs lain, dan kabarnya masuk ke grup Telegram. UptimeRobot memantau
+arasinusa.co.id tiap 5 menit. Repo ini cuma punya CI dan Deploy.
 
 ## Kontak resmi (dipakai di seluruh situs, sumbernya `lib/site.ts`)
 
