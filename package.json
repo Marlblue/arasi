@@ -1,0 +1,38 @@
+{
+  "name": "arasi",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.28.13",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "tsx --test \"lib/**/*.test.ts\"",
+    "test:e2e": "playwright test",
+    "build:cpanel": "next build && node scripts/pack-cpanel.mjs",
+    "cek:audit": "pnpm audit --prod"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.15",
+    "typescript": "^6"
+  }
+}

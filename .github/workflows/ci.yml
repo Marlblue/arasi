@@ -1,6 +1,6 @@
-# Memastikan website/ yang di-commit sama dengan hasil build dari _src/. Tanpa ini,
-# suntingan yang dibuat langsung di website/*.html lolos ke main lalu hilang diam-diam
-# pada build berikutnya.
+# Pemeriksaan sebelum merge, sama seperti nawwaf_friends, kalih-signature, dan sdbi.
+# deploy.yml baru jalan setelah push ke main, jadi tanpa workflow ini build yang rusak baru
+# ketahuan saat deploy, dan situsnya tertahan di versi lama sampai diperbaiki.
 name: CI
 
 on:
@@ -16,17 +16,40 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Build ulang
-        run: |
-          python3 _src/gen_produk.py
-          python3 _src/gen_portofolio.py
-          python3 _src/gen_artikel.py
-          python3 _src/build.py website
+      # Versi pnpm dibaca dari packageManager di package.json, jadi CI dan lokal tidak melenceng.
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
 
-      - name: Hasil build sama dengan yang di-commit
-        run: |
-          if ! git diff --quiet; then
-            git --no-pager diff --stat
-            echo "::error::website/ atau _src/pages/ tidak sama dengan hasil build. Jalankan build lalu commit hasilnya."
-            exit 1
-          fi
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm lint
+
+      - run: pnpm typecheck
+
+      - run: pnpm test
+
+      - run: pnpm cek:audit
+
+      # `build:cpanel`, bukan `pnpm build`: bundel cPanel ikut dirakit supaya kesalahan di
+      # scripts/pack-cpanel.mjs (misalnya paket ganda) ketahuan sebelum merge.
+      - run: pnpm build:cpanel
+
+      - name: Pasang browser untuk tes
+        run: pnpm exec playwright install --with-deps chromium
+
+      # Tes browser terhadap build di atas (e2e/): menu, filter katalog, form kontak.
+      - name: Tes browser
+        run: pnpm test:e2e
+
+      - name: Simpan jejak tes yang gagal
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jejak-tes-browser
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore

@@ -3,77 +3,110 @@
 Situs company profile [arasinusa.co.id](https://arasinusa.co.id): jig & fixture,
 machining, fabrikasi, integrasi otomasi, dan general supply industri di Cikarang.
 
-HTML statis (Tailwind lewat CDN), di-hosting di Niagahoster (cPanel, server srv178).
+Next.js 16 (App Router) + Tailwind CSS 4. Dihosting di Niagahoster sebagai aplikasi
+Node.js di cPanel (Passenger), bukan Vercel. Deploy otomatis setiap push ke `main`.
+Stack dan cara deploy-nya sama dengan nawwaf_friends, kalih-signature, dan sdbi.
+
+Sampai Desember 2026 situs ini berupa HTML statis yang dirakit skrip Python (`_src/`,
+`website/`). Isinya dipindah apa adanya ke Next; riwayatnya masih ada di git.
+
+## Menjalankan secara lokal
+
+Butuh Node 24 dan pnpm (versinya dikunci lewat `packageManager` di `package.json`).
+Tidak ada env var yang wajib diisi.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+| Perintah            | Kegunaan                                                        |
+| ------------------- | --------------------------------------------------------------- |
+| `pnpm dev`          | Server pengembangan                                             |
+| `pnpm lint`         | ESLint                                                          |
+| `pnpm typecheck`    | `tsc --noEmit`                                                  |
+| `pnpm test`         | Unit test `lib/**/*.test.ts`                                    |
+| `pnpm test:e2e`     | Tes browser (Playwright) terhadap build produksi; `pnpm build` dulu |
+| `pnpm cek:audit`    | Celah keamanan di dependensi produksi                           |
+| `pnpm build:cpanel` | Build produksi lalu rakit bundel cPanel di `deploy/`            |
+
+Semuanya dijalankan otomatis di setiap pull request lewat `.github/workflows/ci.yml`.
 
 ## Struktur
 
 ```
-arasi/
-├── website/        Situs siap online. Isinya persis yang ada di public_html.
-│   ├── *.html      Hasil build, jangan disunting langsung
-│   ├── assets/     css, js, gambar, video
-│   ├── .htaccess   HTTPS, URL tanpa .html, cache
-│   └── sitemap.xml, robots.txt (dibuat build.py)
-├── _src/           Sumber halaman
-│   ├── build.py        head, header, form kontak, footer, sitemap
-│   ├── slider.py       slider proyek otomasi (AGV, Robot Painting, Pick To Light)
-│   ├── gen_produk.py   katalog produk     -> pages/produk.html
-│   ├── gen_portofolio.py daftar proyek   -> pages/portofolio.html
-│   ├── gen_artikel.py  semua artikel      -> pages/artikel*.html + pages_extra.json
-│   └── pages/          isi <main> tiap halaman
-├── bahan/          Bahan mentah dari client (tidak masuk git)
-└── deploy/         Zip untuk upload manual (tidak masuk git)
+app/                  Halaman. Satu folder per URL (produk/, portofolio/, artikel/[slug]/, ...)
+app/arasi.css         Gaya komponen situs (tombol, kartu, header, slider), dipindah dari situs lama
+app/globals.css       Tailwind dan token warna/ukuran teks dari desain Stitch
+components/           Header, Footer, form kontak, slider, carousel, katalog, daftar proyek
+lib/site.ts           Nama, kontak resmi, menu navigasi, pilihan "jenis kebutuhan" form
+lib/produk.ts         Katalog barang di /produk
+lib/portofolio.ts     Daftar proyek di /portofolio
+lib/artikel.ts        Semua artikel (isi berupa HTML)
+lib/slider.ts         Foto/video slider proyek otomasi
+lib/kontak.ts         Perakitan email dari form kontak
+public/assets/        Gambar dan video, path-nya sama dengan situs lama
+scripts/              Perakit bundel cPanel dan server untuk tes browser
 ```
 
-## Mengubah isi lalu build
+Gambar baru masuk ke `public/assets/img/` dan dirujuk dengan `/assets/img/...`.
 
-Jalankan dari folder `arasi`:
+Form kontak belum punya server penerima: tombol kirim membuka aplikasi email pengunjung
+(`mailto:`) dengan pesan yang sudah terisi. Tombol "Minta penawaran" dan pilihan di
+halaman Hubungi ikut mengisi form itu.
 
-```bash
-python _src/gen_produk.py
-python _src/gen_portofolio.py
-python _src/gen_artikel.py
-python _src/build.py website
-```
-
-Cukup jalankan `gen_*` yang datanya diubah. `build.py` selalu dijalankan terakhir.
+URL situs lama (`/produk.html`, `/artikel-<slug>.html`, dan sebagainya) diarahkan ke
+alamat barunya di `next.config.ts`.
 
 ## Deploy
 
-### Otomatis (GitHub Actions)
+`.github/workflows/deploy.yml` jalan setiap push ke `main`: lint, tes, audit, build di
+runner GitHub (RAM shared hosting tidak cukup untuk `next build`), kirim hasilnya lewat
+rsync, salin berkas statis ke `public_html`, lalu restart Passenger dengan menyentuh
+`tmp/restart.txt`. Hasilnya dikabarkan ke grup Telegram.
 
-Push ke `main` menjalankan [`deploy.yml`](.github/workflows/deploy.yml): build ulang,
-kirim `website/` ke server lewat SSH, lalu memastikan situs membalas versi yang baru.
-Secrets yang dibutuhkan (Settings > Secrets and variables > Actions):
+Secrets repo (Settings > Secrets and variables > Actions):
 
 | Secret | Isi |
 | --- | --- |
-| `SSH_HOST` | `109.106.252.156` (IP server) |
-| `SSH_PORT` | `65002` |
+| `SSH_HOST` | IP server |
+| `SSH_PORT` | Port SSH cPanel |
 | `SSH_USERNAME` | Username cPanel |
-| `SSH_PRIVATE_KEY` | Private key; public key-nya di-import dan di-Authorize di cPanel > SSH Access > Manage SSH Keys |
-| `SSH_PASSPHRASE` | Kosongkan kalau key tanpa passphrase |
-| `DEPLOY_PATH` | Opsional. Default `public_html` (atau `domains/arasinusa.co.id/public_html` kalau ada) |
+| `SSH_PRIVATE_KEY` | Private key tanpa passphrase; public key-nya di-import dan di-Authorize di cPanel > SSH Access |
 | `OPS_ALERT_WEBHOOK_URL` | Webhook grup Telegram, sama dengan repo client lain |
 
-### Manual (File Manager hPanel)
+Variables repo: `NODE_APP_SIAP` (lihat di bawah) dan, kalau web root bukan `public_html`,
+`DEPLOY_PATH`.
 
-```bash
-python -c "import shutil; shutil.make_archive('deploy/arasinusa-upload-public_html', 'zip', 'website')"
-```
+### Persiapan sekali di cPanel (sebelum deploy pertama)
 
-Upload zip-nya ke `public_html` lewat File Manager, lalu Extract di tempat. Pastikan
-`index.html` ada langsung di `public_html`, bukan di subfolder.
+Deploy tidak jalan sebelum Variable `NODE_APP_SIAP` diisi `true`, karena langkah deploy
+membuang halaman HTML statis lama dari `public_html`. Urutannya:
+
+1. cPanel > **Setup Node.js App** > Create Application: Node.js 24, Application mode
+   `Production`, Application root `arasinusa`, Application URL `arasinusa.co.id`,
+   Application startup file `server.js`.
+2. Buka `public_html/.htaccess`. cPanel menambahkan blok Passenger di atas; aturan lama
+   yang mengarahkan `/produk` ke `produk.html` dan `ErrorDocument 404 /index.html` boleh
+   dihapus, aturan paksa HTTPS dan tanpa www dibiarkan.
+3. Isi Variable `NODE_APP_SIAP` = `true`, lalu jalankan workflow Deploy (Actions >
+   Deploy ke Niagahoster > Run workflow).
+
+### Manual (File Manager)
+
+`pnpm build:cpanel` menghasilkan `deploy/arasi-cpanel.zip`. Upload ke folder `arasinusa`,
+Extract, lalu Restart di Setup Node.js App. Bundel yang dirakit di Windows tetap jalan
+di server Linux karena situs ini tidak memakai paket berbinary (sharp sengaja tidak ikut).
 
 ## Pemantauan
 
-Sama seperti repo client lain, memakai action dari `Marlblue/website-ops`:
+Memakai action dari `Marlblue/website-ops`:
 
 - [`uptime.yml`](.github/workflows/uptime.yml): cek situs hidup tiap 30 menit
 - [`domain.yml`](.github/workflows/domain.yml): pengingat masa berlaku domain
 - [`cek-link.yml`](.github/workflows/cek-link.yml): link dan gambar rusak, tiap Senin
 
-## Kontak resmi (dipakai di seluruh situs)
+## Kontak resmi (dipakai di seluruh situs, sumbernya `lib/site.ts`)
 
 - Email: admin@arasinusa.co.id
 - Telepon: (021) 897 74919

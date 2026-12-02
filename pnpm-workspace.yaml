@@ -1,0 +1,9 @@
+allowBuilds:
+  esbuild: true
+  sharp: false
+  unrs-resolver: false
+
+# Sama seperti nawwaf_friends: source-map-js dibawa postcss yang dikunci Next.
+# GHSA-68fv-2mgg-jv7q (high) ditambal di 1.2.2. Hapus begitu Next menarik versi aman.
+overrides:
+  source-map-js: ^1.2.2

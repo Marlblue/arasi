@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://arasinusa.co.id/sitemap.xml

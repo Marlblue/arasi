@@ -1,0 +1,45 @@
+@import "tailwindcss";
+/* Situs lama memuat plugin forms lewat CDN Tailwind; tetap dipasang supaya input dan select
+   tampil sama. */
+@plugin "@tailwindcss/forms";
+
+/* Gaya komponen situs (tombol, kartu, header, slider, dst.). Ditaruh di layer components
+   supaya kelas utilitas di markup tetap bisa menimpanya, seperti di situs lama ketika
+   Tailwind CDN disisipkan setelah stylesheet ini. */
+@import "./arasi.css" layer(components);
+
+/* Token dari desain Stitch yang benar-benar dipakai di markup. */
+@theme {
+  --color-industrial-red: #cc0000;
+  --color-industrial-red-hover: #b30000;
+  --color-border-technical: #cbd5e1;
+
+  --text-label-code: 11px;
+  --text-label-code--line-height: 14px;
+  --text-label-code--letter-spacing: 0.06em;
+  --text-label-code--font-weight: 700;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.04em;
+  --text-label-md--font-weight: 600;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+}
+
+/* Tailwind 4 mengubah dua bawaan Tailwind 3 yang diandalkan markup lama: warna border
+   default (sekarang currentColor) dan kursor tombol (sekarang default). */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}

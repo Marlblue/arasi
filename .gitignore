@@ -1,22 +1,28 @@
-# Bahan mentah dari client (foto barang & proyek, PDF company profile, logo asli).
-# Ukurannya puluhan MB dan yang dipakai situs sudah disalin ke website/assets/,
-# jadi tidak ikut ke repo. Simpan cadangannya di Drive.
-/bahan/
+# dependencies
+/node_modules
 
-# Zip hasil kemas untuk upload manual lewat File Manager hPanel.
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Paket upload cPanel hasil `pnpm build:cpanel`.
 /deploy/
 
-# python
-__pycache__/
-*.pyc
+# Hasil tes browser (Playwright)
+/test-results/
+/playwright-report/
+
+# Bahan mentah dari client (foto barang & proyek, PDF company profile, logo asli).
+# Ukurannya puluhan MB dan yang dipakai situs sudah disalin ke public/assets/,
+# jadi tidak ikut ke repo. Simpan cadangannya di Drive.
+/bahan/
+/Raw Materi Website ANP/
 
 # misc
 .DS_Store
+*.pem
 .env*
 !.env.example
-
-# vercel (situs sudah pindah ke Hostinger)
 .vercel
-
-# Sisa Next.js/Vercel lama, menunggu dihapus.
-/_arsip-vercel-nextjs/

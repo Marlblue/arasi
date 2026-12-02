@@ -1,3 +1,10 @@
+# Deploy otomatis ke cPanel Niagahoster (Setup Node.js App) setiap push ke main, sama
+# seperti nawwaf_friends. Build dilakukan di runner GitHub (RAM shared hosting tidak cukup
+# untuk next build), lalu hasilnya dikirim lewat SSH dan aplikasinya di-restart.
+#
+# Secrets repo: SSH_HOST, SSH_PORT, SSH_USERNAME, SSH_PRIVATE_KEY (tanpa passphrase),
+# OPS_ALERT_WEBHOOK_URL (opsional, kabar ke Telegram).
+# Variables repo (opsional): DEPLOY_PATH, folder web root relatif ke home. Default public_html.
 name: Deploy ke Niagahoster
 
 on:
@@ -5,121 +12,105 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Dua push berdekatan tidak boleh menyalin ke public_html bersamaan.
+# Dua push berdekatan tidak boleh menyalin ke server bersamaan.
 concurrency:
-  group: deploy-production
+  group: deploy-cpanel
   cancel-in-progress: false
+
+env:
+  APP_DIR: arasinusa # Application root di Setup Node.js App, relatif ke home
+  WEB_ROOT: ${{ vars.DEPLOY_PATH || 'public_html' }}
 
 jobs:
   deploy:
+    # Langkah "Salin file statis" membuang halaman HTML statis lama di web root. Kalau aplikasi
+    # Node belum dibuat di cPanel, situs langsung kosong. Jadi deploy baru jalan setelah
+    # Variable repo NODE_APP_SIAP diisi `true` (langkah persiapannya ada di README).
+    if: vars.NODE_APP_SIAP == 'true'
+    # Dipaku ke 24.04 seperti repo client lain: job ini yang rsync ke situs produksi.
     runs-on: ubuntu-24.04
     steps:
-      # Sampai secrets SSH diisi (lihat README), deploy dilewati dengan catatan, bukan
-      # merah: situsnya masih di-upload manual lewat File Manager hPanel.
-      - name: Cek secrets SSH
-        id: cek
-        env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-        run: |
-          if [ -z "$SSH_HOST" ]; then
-            echo "::notice::Secret SSH_HOST belum diisi, deploy LEWAT."
-            echo "ok=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "ok=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: steps.cek.outputs.ok == 'true'
 
-      - name: Build
-        if: steps.cek.outputs.ok == 'true'
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Gerbang sebelum build: push langsung ke main yang lint atau tesnya merah berhenti
+      # di sini, bukan sampai ke situs. Cek tipe sudah dijalankan `next build` sendiri.
+      - run: pnpm lint
+
+      - run: pnpm test
+
+      - run: pnpm cek:audit
+
+      - run: pnpm build:cpanel
+
+      # -4 di semua koneksi SSH: runner GitHub tidak punya rute IPv6.
+      - name: Siapkan SSH
         run: |
-          python3 _src/gen_produk.py
-          python3 _src/gen_portofolio.py
-          python3 _src/gen_artikel.py
-          python3 _src/build.py website
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -4 -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
 
-      # versi.txt memuat SHA commit, jadi langkah verifikasi bisa membuktikan yang
-      # dilayani server memang deploy ini, bukan sisa versi lama di cache.
-      - name: Kemas
-        if: steps.cek.outputs.ok == 'true'
-        run: |
-          echo "${{ github.sha }}" > website/versi.txt
-          tar -czf deploy.tar.gz -C website .
-
-      # Action dipin ke SHA commit, bukan tag, karena menerima kunci SSH server.
-      # SHA-nya sama dengan yang dipakai kalih-signature dan nawwaf_friends.
       - name: Upload ke server
-        if: steps.cek.outputs.ok == 'true'
-        uses: appleboy/scp-action@ff85246acaad7bdce478db94a363cd2bf7c90345 # v1.0.0
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          port: ${{ secrets.SSH_PORT }}
-          username: ${{ secrets.SSH_USERNAME }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          passphrase: ${{ secrets.SSH_PASSPHRASE }}
-          source: deploy.tar.gz
-          target: "~/"
+        # --delete menyamakan folder app dengan hasil build; tmp/ (restart Passenger) dan log dibiarkan.
+        run: |
+          rsync -az --delete \
+            --exclude 'tmp/' --exclude '*.log' \
+            -e "ssh -4 -i ~/.ssh/deploy_key -p ${{ secrets.SSH_PORT }}" \
+            deploy/app/ "${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}:${APP_DIR}/"
 
-      - name: Bongkar ke public_html
-        if: steps.cek.outputs.ok == 'true'
-        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
-        env:
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
-        with:
-          host: ${{ secrets.SSH_HOST }}
-          port: ${{ secrets.SSH_PORT }}
-          username: ${{ secrets.SSH_USERNAME }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          passphrase: ${{ secrets.SSH_PASSPHRASE }}
-          envs: DEPLOY_PATH
-          script: |
-            set -e
-            # Hostinger menaruh tiap domain di domains/<domain>/public_html, cPanel biasa
-            # (Niagahoster, tempat situs ini) di public_html. DEPLOY_PATH menang kalau diisi.
-            if [ -n "$DEPLOY_PATH" ]; then
-              TARGET="$HOME/$DEPLOY_PATH"
-            elif [ -d "$HOME/domains/arasinusa.co.id/public_html" ]; then
-              TARGET="$HOME/domains/arasinusa.co.id/public_html"
-            else
-              TARGET="$HOME/public_html"
-            fi
-            test -d "$TARGET"
-            echo "Deploy ke $TARGET"
+      - name: Salin file statis ke web root
+        # LiteSpeed menyajikan berkas yang ada di web root sendiri dan hanya meneruskan sisanya
+        # ke Passenger. Tanpa salinan ini tiap JS/CSS/gambar dilayani Node, dan batas proses
+        # akun cPanel membalas sebagian dengan 508. Sebelum restart, supaya HTML baru tidak
+        # merujuk chunk yang belum ada. Tanpa --delete: chunk lama masih diminta tab yang
+        # terbuka sebelum deploy; yang lebih dari 14 hari dibuang di bawah.
+        #
+        # Sisa situs HTML statis lama ikut dibuang. *.html, sitemap.xml, dan robots.txt di web
+        # root akan dilayani LiteSpeed lebih dulu daripada halaman Next, jadi pengunjung melihat
+        # versi lama. Aman dijalankan setiap deploy: Next tidak menaruh berkas itu di sana.
+        run: |
+          SSH="ssh -4 -i ~/.ssh/deploy_key -p ${{ secrets.SSH_PORT }}"
+          HOST="${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}"
+          $SSH "$HOST" "cd ${WEB_ROOT} && rm -f ./*.html sitemap.xml robots.txt versi.txt default.php && rm -rf assets/css assets/js && mkdir -p _next/static"
+          rsync -az -e "$SSH" deploy/app/.next/static/ "$HOST:${WEB_ROOT}/_next/static/"
+          rsync -az -e "$SSH" deploy/app/public/ "$HOST:${WEB_ROOT}/"
+          rsync -az -e "$SSH" scripts/cpanel/static.htaccess "$HOST:${WEB_ROOT}/_next/.htaccess"
+          $SSH "$HOST" "find ${WEB_ROOT}/_next/static -type f -mtime +14 -delete; find ${WEB_ROOT}/_next/static -type d -empty -delete"
 
-            # Dibongkar ke direktori sementara dulu dan diperiksa isinya, supaya tar
-            # yang rusak tidak meninggalkan public_html setengah terisi.
-            rm -rf ~/arasi.incoming
-            mkdir -p ~/arasi.incoming
-            tar -xzf ~/deploy.tar.gz -C ~/arasi.incoming
-            rm ~/deploy.tar.gz
-            test -f ~/arasi.incoming/index.html
-            test -f ~/arasi.incoming/.htaccess
+      - name: Restart aplikasi
+        # Passenger me-restart app Node saat tmp/restart.txt disentuh.
+        run: |
+          ssh -4 -i ~/.ssh/deploy_key -p "${{ secrets.SSH_PORT }}" \
+            "${{ secrets.SSH_USERNAME }}@${{ secrets.SSH_HOST }}" \
+            "mkdir -p ${APP_DIR}/tmp && touch ${APP_DIR}/tmp/restart.txt"
 
-            # Disalin menimpa, tidak menghapus berkas lama: gambar yang sudah dihapus dari
-            # repo tetap tertinggal di server, tapi link lama dari luar tidak jadi 404.
-            # Halaman sambutan bawaan hosting dibuang karena bisa dibuka publik.
-            rm -f "$TARGET/default.php" "$TARGET/default.html"
-            cp -a ~/arasi.incoming/. "$TARGET/"
-            rm -rf ~/arasi.incoming
-
-      - name: Pastikan situs melayani versi ini
-        if: steps.cek.outputs.ok == 'true'
-        env:
-          SHA: ${{ github.sha }}
+      # Penanda "Arasi Nusantara Perkasa" membuktikan yang membalas memang aplikasi ini,
+      # bukan halaman error Passenger atau halaman parkir hosting yang juga berstatus 200.
+      - name: Cek situs
         run: |
           for attempt in $(seq 1 12); do
-            got=$(curl -sS --max-time 15 "https://arasinusa.co.id/versi.txt?cb=$SHA" || true)
-            if [ "$got" = "$SHA" ]; then echo "OK: versi $SHA dilayani."; exit 0; fi
+            if curl -fsS --max-time 15 https://arasinusa.co.id/ | grep -q "Arasi Nusantara Perkasa"; then
+              echo "OK: arasinusa.co.id membalas."; exit 0
+            fi
             echo "percobaan $attempt: belum, ulangi 10 detik lagi"
             sleep 10
           done
-          echo "::error::arasinusa.co.id/versi.txt tidak membalas SHA deploy ini dalam 2 menit."
+          echo "::error::arasinusa.co.id tidak membalas halaman situs dalam 2 menit."
           exit 1
 
+      # Pesan commit dibaca lewat env, bukan interpolasi, supaya tidak bisa menyisipkan perintah.
       - name: Susun kabar deploy
         id: kabar
-        if: always() && steps.cek.outputs.ok == 'true'
+        if: always()
         env:
           JOB_STATUS: ${{ job.status }}
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
@@ -131,14 +122,14 @@ jobs:
           [ -n "$SUBJECT" ] || SUBJECT="(dijalankan manual oleh $ACTOR)"
           SHORT_SHA=$(printf '%s' "$COMMIT_SHA" | cut -c1-7)
           case "$JOB_STATUS" in
-            success) TEXT="Deploy BERHASIL: $SUBJECT ($SHORT_SHA)." ;;
+            success) TEXT="Deploy BERHASIL: $SUBJECT ($SHORT_SHA). Situs sudah memakai versi baru." ;;
             cancelled) TEXT="Deploy DIBATALKAN: $SUBJECT ($SHORT_SHA). $RUN_URL" ;;
-            *) TEXT="Deploy GAGAL: $SUBJECT ($SHORT_SHA). $RUN_URL" ;;
+            *) TEXT="Deploy GAGAL: $SUBJECT ($SHORT_SHA). Cek log: $RUN_URL" ;;
           esac
           echo "teks=$TEXT" >> "$GITHUB_OUTPUT"
 
-      - name: Kabari grup tim
-        if: always() && steps.cek.outputs.ok == 'true'
+      - name: Kabari grup
+        if: always()
         continue-on-error: true
         uses: Marlblue/website-ops/actions/kabari@8f016c53f902557e42072b93b2a7dfe99fcc4703 # main
         with:
