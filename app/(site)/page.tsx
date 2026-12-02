@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import KartuArtikel from "@/components/KartuArtikel";
 import KontakSection from "@/components/KontakSection";
 import QuoteLink from "@/components/QuoteLink";
 import Slider from "@/components/Slider";
 import ToolsCarousel from "@/components/ToolsCarousel";
+import { getLatestArticles } from "@/lib/sanity/queries";
+
+// Tiga artikel terbaru dari Sanity ikut diperbarui tanpa build ulang.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: { absolute: "PT Arasi Nusantara Perkasa | Engineering, Machining, Fabrikasi & General Supply Cikarang" },
   description: "PT Arasi Nusantara Perkasa: jig & fixture, machining, fabrikasi, integrasi otomasi, dan pengadaan barang industri untuk pabrik di Cikarang dan sekitarnya.",
 };
 
-export default function Beranda() {
+export default async function Beranda() {
+  const artikel = await getLatestArticles(3);
   return (
     <>
       <section className="relative isolate overflow-hidden bg-[#00122E] text-white">
@@ -489,61 +495,27 @@ export default function Beranda() {
           </div>
         </div>
       </section>
-      <section className="section" aria-labelledby="artikel-judul">
-        <div className="wrap">
-          <div className="section-head-row">
-            <div className="section-head">
-              <h2 id="artikel-judul" className="h-section">Artikel Kami</h2>
-              <p className="lede">Catatan teknis dari pengalaman tim engineering di lapangan.</p>
+      {artikel.length > 0 && (
+        <section className="section" aria-labelledby="artikel-judul">
+          <div className="wrap">
+            <div className="section-head-row">
+              <div className="section-head">
+                <h2 id="artikel-judul" className="h-section">Artikel Kami</h2>
+                <p className="lede">Catatan teknis dari pengalaman tim engineering di lapangan.</p>
+              </div>
+              <Link className="link-arrow" href="/artikel">
+                Semua artikel
+                <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </Link>
             </div>
-            <Link className="link-arrow" href="/artikel">
-              Semua artikel
-              <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-            </Link>
+            <div className="grid md:grid-cols-3 gap-6">
+              {artikel.map((a) => (
+                <KartuArtikel key={a._id} a={a} />
+              ))}
+            </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            <Link className="card card-hover flex flex-col" href="/artikel/poka-yoke-stamping">
-              <div className="media ratio-16-10">
-                <img src="/assets/img/real/jig-drl-2-design.jpg" alt="Desain 3D jig assy cover DRL" loading="lazy" />
-              </div>
-              <div className="card-pad flex-1 flex flex-col">
-                <h3 className="h-card">Menekan defect punching dengan desain nested poka-yoke</h3>
-                <p className="body-sm mt-2 flex-1">Geometri dudukan dan dual pneumatic clamping untuk mencegah lembaran logam bergeser.</p>
-                <span className="link-arrow mt-4">
-                  Baca selengkapnya
-                  <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-                </span>
-              </div>
-            </Link>
-            <Link className="card card-hover flex flex-col" href="/artikel/interlock-robot">
-              <div className="media ratio-16-10">
-                <img src="/assets/img/real/robot-painting-cad.jpg" alt="Desain 3D robot di atas base table" loading="lazy" className="object-[center_40%]" />
-              </div>
-              <div className="card-pad flex-1 flex flex-col">
-                <h3 className="h-card">PLC dan safety interlock pada stasiun kerja robot</h3>
-                <p className="body-sm mt-2 flex-1">Sinkronisasi sensor, interlock, dan robot controller agar lini perakitan aman.</p>
-                <span className="link-arrow mt-4">
-                  Baca selengkapnya
-                  <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-                </span>
-              </div>
-            </Link>
-            <Link className="card card-hover flex flex-col" href="/artikel/perawatan-pneumatik">
-              <div className="media contain ratio-16-10">
-                <img src="/assets/img/barang/smc.jpg" alt="Silinder pneumatik SMC" loading="lazy" />
-              </div>
-              <div className="card-pad flex-1 flex flex-col">
-                <h3 className="h-card">Perawatan silinder pneumatik di area berdebu logam</h3>
-                <p className="body-sm mt-2 flex-1">Pelumasan seal, filter regulator, dan pemilihan sensor proximity tahan getaran.</p>
-                <span className="link-arrow mt-4">
-                  Baca selengkapnya
-                  <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-                </span>
-              </div>
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
       <KontakSection />
     </>
   );

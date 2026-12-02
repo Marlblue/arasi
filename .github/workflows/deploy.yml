@@ -5,6 +5,8 @@
 # Secrets repo: SSH_HOST, SSH_PORT, SSH_USERNAME, SSH_PRIVATE_KEY (tanpa passphrase),
 # OPS_ALERT_WEBHOOK_URL (opsional, kabar ke Telegram).
 # Variables repo (opsional): DEPLOY_PATH, folder web root relatif ke home. Default public_html.
+# NEXT_PUBLIC_SANITY_PROJECT_ID dan NEXT_PUBLIC_SANITY_DATASET dipakai saat build.
+# SANITY_REVALIDATE_SECRET diisi di env aplikasi Node.js di cPanel, bukan di sini.
 name: Deploy ke Niagahoster
 
 on:
@@ -50,6 +52,10 @@ jobs:
       - run: pnpm cek:audit
 
       - run: pnpm build:cpanel
+        env:
+          # Dibaca saat build (NEXT_PUBLIC_ di-inline). Kosong = /artikel tampil "artikel sedang disiapkan".
+          NEXT_PUBLIC_SANITY_PROJECT_ID: ${{ vars.NEXT_PUBLIC_SANITY_PROJECT_ID }}
+          NEXT_PUBLIC_SANITY_DATASET: ${{ vars.NEXT_PUBLIC_SANITY_DATASET }}
 
       # -4 di semua koneksi SSH: runner GitHub tidak punya rute IPv6.
       - name: Siapkan SSH

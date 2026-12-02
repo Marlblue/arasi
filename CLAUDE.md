@@ -11,7 +11,8 @@ memuat hal yang khusus berlaku saat mengedit repo ini. Isi `AGENTS.md` ditulis u
 - **Komentar menjelaskan _kenapa_, bukan _apa_.**
 - Bahasa Indonesia untuk teks yang dilihat pengunjung dan untuk komentar.
 - Tidak ada `any`. Lint ikut jadi gerbang deploy.
-- Data yang sering berubah (produk, proyek, artikel, kontak) ada di `lib/`, bukan di
+- Artikel ditulis di Sanity Studio (/studio), bukan di kode.
+- Data yang sering berubah (produk, proyek, kontak) ada di `lib/`, bukan di
   halaman. Ubah datanya, jangan menyalin markup kartu.
 - Gambar memakai `<img>` biasa dari `public/assets/`, bukan `next/image`: optimizer Next
   di cPanel memicu 508 karena batas proses akun, dan sharp sengaja tidak ikut ke bundel.
@@ -52,3 +53,4 @@ layanan asalnya: menghapus berkasnya saja tidak cukup.
 - Nomor WhatsApp belum ada. Isi `whatsapp` di `lib/site.ts`: tombol WhatsApp melayang dan
   baris "Chat WhatsApp" di `/hubungi` baru muncul setelah terisi. Form kontak tetap `mailto:`.
 - Nama di testimoni beranda berasal dari draf Stitch dan belum dikonfirmasi client.
+- Project Sanity untuk artikel belum dibuat. Langkahnya ada di README, bagian Artikel.

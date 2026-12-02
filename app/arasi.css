@@ -541,3 +541,9 @@ main > .lt { flex: 1; }
 .route li:last-child::before { background: #CC0000; }
 @media (max-width: 1023px) { .row { grid-template-columns: minmax(0, 1fr) 220px; } .route { grid-column: 1; } .row .media { grid-column: 2; grid-row: 1 / span 2; } }
 @media (max-width: 639px) { .row { grid-template-columns: 1fr; gap: 1.25rem; } .row .media { grid-column: 1; grid-row: 1; } }
+
+/* Isi artikel dari Sanity: style yang bisa dipilih dibatasi di sanity/schemaTypes/article.ts */
+.prose-arasi h3 { margin-top: 1.8em; font-size: 1.2rem; font-weight: 700; line-height: 1.3; color: var(--navy); }
+.prose-arasi h3 + * { margin-top: .6em; }
+.prose-arasi blockquote { border-left: 3px solid var(--red); padding-left: 1rem; color: #334155; font-style: italic; }
+.prose-arasi a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

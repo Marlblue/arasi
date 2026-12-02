@@ -1,14 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { site } from "@/lib/site";
 import "./globals.css";
 
+// Layout akar cuma kerangka <html>/<body>. Header, footer, dan judul situs ada di
+// app/(site)/layout.tsx supaya /studio tidak ikut memakainya.
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s | ${site.name}` },
-  description: site.description,
   openGraph: { type: "website", siteName: site.name, locale: "id_ID" },
 };
 
@@ -41,18 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-screen flex flex-col">
-        <a
-          href="#konten"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded-md focus:shadow"
-        >
-          Langsung ke konten
-        </a>
-        <Header />
-        <main id="konten" className="flex-grow">
-          {children}
-        </main>
-        <Footer />
-        <WhatsAppFloat />
+        {children}
       </body>
     </html>
   );

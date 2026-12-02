@@ -1,20 +1,16 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import NotFoundView from "@/components/NotFoundView";
+import SiteShell from "@/components/SiteShell";
+import { site } from "@/lib/site";
 
+export const metadata: Metadata = { title: `Halaman tidak ditemukan | ${site.name}` };
+
+// Harus tetap di akar app/: hanya file ini yang dipakai untuk URL yang tidak cocok rute mana pun,
+// dan layout grup (site) tidak ikut dirender, jadi kerangkanya dipasang sendiri.
 export default function NotFound() {
   return (
-    <section className="page-hero">
-      <div className="wrap">
-        <h1 className="h-display">Halaman tidak ditemukan</h1>
-        <p className="lede">Alamat yang Anda buka sudah tidak ada atau salah ketik.</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link className="btn btn-primary" href="/">
-            Ke beranda
-          </Link>
-          <Link className="btn btn-outline" href="/hubungi">
-            Hubungi kami
-          </Link>
-        </div>
-      </div>
-    </section>
+    <SiteShell>
+      <NotFoundView />
+    </SiteShell>
   );
 }

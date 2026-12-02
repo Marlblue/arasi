@@ -3,7 +3,7 @@
 Situs company profile [arasinusa.co.id](https://arasinusa.co.id): jig & fixture,
 machining, fabrikasi, integrasi otomasi, dan general supply industri di Cikarang.
 
-Next.js 16 (App Router) + Tailwind CSS 4. Dihosting di Niagahoster sebagai aplikasi
+Next.js 16 (App Router) + Tailwind CSS 4, artikel dikelola lewat Sanity CMS. Dihosting di Niagahoster sebagai aplikasi
 Node.js di cPanel (Passenger), bukan Vercel. Deploy otomatis setiap push ke `main`.
 Stack dan cara deploy-nya sama dengan nawwaf_friends, kalih-signature, dan sdbi.
 
@@ -13,7 +13,13 @@ Sampai Desember 2026 situs ini berupa HTML statis yang dirakit skrip Python (`_s
 ## Menjalankan secara lokal
 
 Butuh Node 24 dan pnpm (versinya dikunci lewat `packageManager` di `package.json`).
-Tidak ada env var yang wajib diisi.
+Tanpa env var pun situs jalan; hanya /artikel yang tampil "artikel sedang disiapkan".
+Untuk membaca artikel dari Sanity, isi `.env.local`:
+
+```
+NEXT_PUBLIC_SANITY_PROJECT_ID=...
+NEXT_PUBLIC_SANITY_DATASET=production
+```
 
 ```bash
 pnpm install
@@ -25,9 +31,9 @@ pnpm dev
 | `pnpm dev`          | Server pengembangan                                             |
 | `pnpm lint`         | ESLint                                                          |
 | `pnpm typecheck`    | `tsc --noEmit`                                                  |
-| `pnpm test`         | Unit test `lib/**/*.test.ts`                                    |
+| `pnpm test`         | Unit test di `lib/`, `app/`, dan `scripts/`                     |
 | `pnpm test:e2e`     | Tes browser (Playwright) terhadap build produksi; `pnpm build` dulu |
-| `pnpm cek:audit`    | Celah keamanan di dependensi produksi                           |
+| `pnpm cek:audit`    | Audit dependensi yang melayani pengunjung saja, bukan pohon Sanity |
 | `pnpm build:cpanel` | Build produksi lalu rakit bundel cPanel di `deploy/`            |
 
 Semuanya dijalankan otomatis di setiap pull request lewat `.github/workflows/ci.yml`.
@@ -35,18 +41,21 @@ Semuanya dijalankan otomatis di setiap pull request lewat `.github/workflows/ci.
 ## Struktur
 
 ```
-app/                  Halaman. Satu folder per URL (produk/, portofolio/, artikel/[slug]/, ...)
+app/(site)/           Halaman situs. Satu folder per URL (produk/, portofolio/, artikel/[slug]/, ...)
+app/studio/           Sanity Studio di /studio, sengaja di luar (site) supaya tanpa header/footer
+app/api/revalidate/   Webhook Sanity: artikel yang baru dipublish langsung tampil
 app/arasi.css         Gaya komponen situs (tombol, kartu, header, slider), dipindah dari situs lama
 app/globals.css       Tailwind dan token warna/ukuran teks dari desain Stitch
 components/           Header, Footer, form kontak, slider, carousel, katalog, daftar proyek
 lib/site.ts           Nama, kontak resmi, menu navigasi, pilihan "jenis kebutuhan" form
 lib/produk.ts         Katalog barang di /produk
 lib/portofolio.ts     Daftar proyek di /portofolio
-lib/artikel.ts        Semua artikel (isi berupa HTML)
+lib/sanity/           Client, query GROQ, dan helper gambar Sanity
+sanity/schemaTypes/   Skema dokumen artikel di Studio
 lib/slider.ts         Foto/video slider proyek otomasi
 lib/kontak.ts         Perakitan email dari form kontak
 public/assets/        Gambar dan video, path-nya sama dengan situs lama
-scripts/              Perakit bundel cPanel dan server untuk tes browser
+scripts/              Perakit bundel cPanel, gerbang audit, backup Sanity, server tes browser
 ```
 
 Gambar baru masuk ke `public/assets/img/` dan dirujuk dengan `/assets/img/...`.
@@ -55,8 +64,36 @@ Form kontak belum punya server penerima: tombol kirim membuka aplikasi email pen
 (`mailto:`) dengan pesan yang sudah terisi. Tombol "Minta penawaran" dan pilihan di
 halaman Hubungi ikut mengisi form itu.
 
-URL situs lama (`/produk.html`, `/artikel-<slug>.html`, dan sebagainya) diarahkan ke
-alamat barunya di `next.config.ts`.
+URL situs lama (`/produk.html`, `/tentang.html`, dan sebagainya) diarahkan ke alamat
+barunya di `next.config.ts`. Artikel situs lama adalah contoh dari draf desain dan sudah
+dihapus; alamat `/artikel-<slug>.html` diarahkan ke `/artikel`.
+
+## Artikel (Sanity)
+
+Sama seperti nawwaf_friends, kalih-signature, dan sdbi. Editor membuka **/studio** di
+situs ini. Webhook Sanity memanggil `/api/revalidate` setiap artikel dipublish, jadi
+tulisan baru langsung tampil tanpa deploy ulang (lihat komentar di
+`app/api/revalidate/route.ts`). Selama `NEXT_PUBLIC_SANITY_PROJECT_ID` kosong, /artikel
+tampil "artikel sedang disiapkan" dan bagian artikel di beranda disembunyikan.
+
+Menyiapkan project Sanity (sekali):
+
+1. `pnpm exec sanity login`, lalu `pnpm exec sanity init --bare` untuk membuat project
+   baru dengan dataset `production` (public). Catat Project ID-nya.
+2. `gh variable set NEXT_PUBLIC_SANITY_PROJECT_ID --body <id>` dan
+   `gh variable set NEXT_PUBLIC_SANITY_DATASET --body production`.
+3. CORS supaya Studio bisa login: `pnpm exec sanity cors add https://arasinusa.co.id --credentials`
+   (dan `http://localhost:3000 --credentials` untuk lokal).
+4. Webhook di sanity.io/manage > API > Webhooks: URL `https://arasinusa.co.id/api/revalidate`,
+   filter `_type == "article"`, trigger create/update/delete, dengan secret acak. Secret
+   yang sama diisi sebagai `SANITY_REVALIDATE_SECRET` di cPanel > Setup Node.js App, lalu
+   Restart.
+5. Undang penulis di sanity.io/manage > Members, lalu push apa saja ke `main` (atau
+   jalankan ulang Deploy) supaya Project ID ikut ter-build.
+
+Backup: `.github/workflows/sanity-backup.yml` menyalin dokumen setiap hari jam 03.30 WIB
+(disimpan 90 hari) dan gambarnya tiap tanggal 1 (35 hari). Workflow ini diam selama
+Project ID belum diisi. Cara memulihkan sama dengan README nawwaf_friends, bagian Backup.
 
 ## Deploy
 

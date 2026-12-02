@@ -47,8 +47,10 @@ const nextConfig: NextConfig = {
       { source: "/index.html", destination: "/", permanent: true },
       { source: `/:halaman(${halamanLama}).html`, destination: "/:halaman", permanent: true },
       { source: "/tentang.html", destination: "/tentang-kami", permanent: true },
-      { source: "/artikel-:slug([a-z0-9-]+).html", destination: "/artikel/:slug", permanent: true },
-      { source: "/artikel-:slug([a-z0-9-]+)", destination: "/artikel/:slug", permanent: true },
+      // Artikel situs lama adalah contoh dari draf desain dan sudah dihapus (artikel kini
+      // ditulis di Sanity), jadi alamatnya diarahkan ke daftar artikel.
+      { source: "/artikel-:slug([a-z0-9-]+).html", destination: "/artikel", permanent: true },
+      { source: "/artikel-:slug([a-z0-9-]+)", destination: "/artikel", permanent: true },
     ];
   },
 };

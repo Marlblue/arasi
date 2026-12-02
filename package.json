@@ -12,15 +12,21 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "tsx --test \"lib/**/*.test.ts\"",
+    "test": "tsx --test \"lib/**/*.test.ts\" \"app/**/*.test.ts\" \"scripts/**/*.test.ts\"",
     "test:e2e": "playwright test",
     "build:cpanel": "next build && node scripts/pack-cpanel.mjs",
-    "cek:audit": "pnpm audit --prod"
+    "cek:audit": "node scripts/audit-runtime-deps.mjs"
   },
   "dependencies": {
+    "@portabletext/react": "^8.0.2",
+    "@sanity/image-url": "^2.2.0",
+    "@sanity/vision": "^6.25.0",
     "next": "16.4.6",
+    "next-sanity": "^13.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sanity": "^6.25.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

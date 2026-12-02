@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const halaman = ["/", "/solusi-industri", "/portofolio", "/produk", "/artikel", "/artikel/agv-aliran-material", "/tentang-kami", "/hubungi"];
+const halaman = ["/", "/solusi-industri", "/portofolio", "/produk", "/artikel", "/tentang-kami", "/hubungi"];
 
 for (const path of halaman) {
   test(`${path} tampil tanpa error`, async ({ page }) => {
@@ -15,8 +15,8 @@ for (const path of halaman) {
 test("URL situs lama diarahkan ke alamat baru", async ({ request }) => {
   for (const [lama, baru] of [
     ["/produk.html", "/produk"],
-    ["/artikel-pick-to-light.html", "/artikel/pick-to-light"],
-    ["/artikel-pick-to-light", "/artikel/pick-to-light"],
+    ["/artikel-pick-to-light.html", "/artikel"],
+    ["/artikel-pick-to-light", "/artikel"],
   ]) {
     const res = await request.get(lama, { maxRedirects: 0 });
     expect(res.status(), lama).toBe(308);
@@ -44,4 +44,16 @@ test("pilihan kebutuhan dari halaman Hubungi terbawa ke form", async ({ page }) 
   await page.goto("/hubungi");
   await page.getByRole("link", { name: "Otomasi & Robotik" }).click();
   await expect(page.locator("#kontak select")).toHaveValue("Otomasi & Integrasi Robotik");
+});
+
+test("Studio Sanity tampil tanpa kerangka situs", async ({ page }) => {
+  await page.goto("/studio");
+  await expect(page.locator("header nav")).toHaveCount(0);
+});
+
+test("artikel yang tidak ada membalas 404 dengan kerangka situs", async ({ page }) => {
+  const res = await page.goto("/artikel/tidak-ada");
+  expect(res?.status()).toBe(404);
+  await expect(page.locator("h1")).toHaveText("Halaman tidak ditemukan");
+  await expect(page.locator("#konten")).toHaveCount(1);
 });
