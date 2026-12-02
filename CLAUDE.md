@@ -39,7 +39,7 @@ Lalu buka halaman yang disentuh lewat `pnpm dev` dan periksa di lebar HP dan des
 
 Semua yang di-commit terbaca siapa pun, termasuk setelah dihapus dari commit berikutnya,
 begitu juga log Actions dan artifact. Jadi isi form pengunjung, nomor dan email pribadi,
-data pelanggan, dan nilai rahasia tidak boleh masuk ke berkas `_src/`, `website/`, skrip,
+data pelanggan, dan nilai rahasia tidak boleh masuk ke berkas `app/`, `lib/`, skrip, tes,
 maupun komentar. Email dan nomor bisnis yang memang tampil di situs tidak masalah.
 
 Kalau ada yang perlu dicadangkan dan isinya data pribadi, tempatnya di repo
