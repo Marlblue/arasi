@@ -78,7 +78,8 @@ tampil "artikel sedang disiapkan" dan bagian artikel di beranda disembunyikan.
 
 Menyiapkan project Sanity (sekali):
 
-1. `pnpm exec sanity login`, lalu `pnpm exec sanity init --bare` untuk membuat project
+1. Project-nya `p81y3o8o` (dibuat 2 Desember 2026 lewat sanity.io/manage). Untuk situs baru:
+   `pnpm exec sanity login`, lalu `pnpm exec sanity init --bare` untuk membuat project
    baru dengan dataset `production` (public). Catat Project ID-nya.
 2. `gh variable set NEXT_PUBLIC_SANITY_PROJECT_ID --body <id>` dan
    `gh variable set NEXT_PUBLIC_SANITY_DATASET --body production`.

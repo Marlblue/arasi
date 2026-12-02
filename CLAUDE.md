@@ -53,4 +53,4 @@ layanan asalnya: menghapus berkasnya saja tidak cukup.
 - Nomor WhatsApp belum ada. Isi `whatsapp` di `lib/site.ts`: tombol WhatsApp melayang dan
   baris "Chat WhatsApp" di `/hubungi` baru muncul setelah terisi. Form kontak tetap `mailto:`.
 - Nama di testimoni beranda berasal dari draf Stitch dan belum dikonfirmasi client.
-- Project Sanity untuk artikel belum dibuat. Langkahnya ada di README, bagian Artikel.
+- Project Sanity sudah dibuat (ID `p81y3o8o`, dataset `production`), tapi belum ada artikel.
