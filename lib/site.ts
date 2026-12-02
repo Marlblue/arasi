@@ -10,7 +10,15 @@ export const site = {
   phoneHref: "tel:+622189774919",
   kantor: "Ruko Lafenza Villa Mutiara Cikarang 1 Blok R4 No. 36, Cikarang Selatan, Kab. Bekasi",
   workshop: "Kp. Nambo RT 011/RW 008, Sukasejati, Cikarang Selatan, Kab. Bekasi",
+  // Format internasional tanpa "+" untuk wa.me, misalnya "6281234567890". Masih menunggu
+  // dari client: selama kosong, tombol WhatsApp melayang dan baris "Chat WhatsApp" di
+  // /hubungi disembunyikan, supaya pengunjung tidak diarahkan ke nomor yang salah.
+  whatsapp: "",
 };
+
+export function waLink(text: string) {
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+}
 
 export const nav = [
   { href: "/", label: "Beranda" },

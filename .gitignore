@@ -14,12 +14,6 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 
-# Bahan mentah dari client (foto barang & proyek, PDF company profile, logo asli).
-# Ukurannya puluhan MB dan yang dipakai situs sudah disalin ke public/assets/,
-# jadi tidak ikut ke repo. Simpan cadangannya di Drive.
-/bahan/
-/Raw Materi Website ANP/
-
 # misc
 .DS_Store
 *.pem

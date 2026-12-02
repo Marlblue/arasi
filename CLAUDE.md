@@ -49,6 +49,6 @@ layanan asalnya: menghapus berkasnya saja tidak cukup.
 
 ## Data yang masih menunggu client
 
-- Nomor WhatsApp belum ada: tombol "Chat WhatsApp" di `/hubungi` masih memakai nomor
-  contoh `62XXXXXXXXXX`, dan form kontak memakai `mailto:`.
+- Nomor WhatsApp belum ada. Isi `whatsapp` di `lib/site.ts`: tombol WhatsApp melayang dan
+  baris "Chat WhatsApp" di `/hubungi` baru muncul setelah terisi. Form kontak tetap `mailto:`.
 - Nama di testimoni beranda berasal dari draf Stitch dan belum dikonfirmasi client.

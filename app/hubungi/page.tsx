@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Hubungi Kami",
@@ -23,13 +24,15 @@ export default function Hubungi() {
             </p>
           </header>
           <ul className="lt-list" aria-label="Tautan utama">
-            <li>
-              <a className="lt-row lt-row-main" href="https://wa.me/62XXXXXXXXXX?text=Halo%20ARASI%2C%20saya%20ingin%20konsultasi%20proyek." target="_blank" rel="noopener noreferrer">
-                <span className="lt-ico material-symbols-outlined" aria-hidden="true">chat</span>
-                <span>Chat WhatsApp</span>
-                <span className="material-symbols-outlined" aria-hidden="true">chevron_right</span>
-              </a>
-            </li>
+            {site.whatsapp && (
+              <li>
+                <a className="lt-row lt-row-main" href={waLink("Halo ARASI, saya ingin konsultasi proyek.")} target="_blank" rel="noopener noreferrer">
+                  <span className="lt-ico material-symbols-outlined" aria-hidden="true">chat</span>
+                  <span>Chat WhatsApp</span>
+                  <span className="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                </a>
+              </li>
+            )}
             <li>
               <Link className="lt-row" href="/">
                 <span className="lt-ico material-symbols-outlined" aria-hidden="true">language</span>
