@@ -79,7 +79,6 @@ function doPost(e) {
 
 /** Isi notifikasi: cukup untuk langsung menindaklanjuti tanpa membuka Sheet. */
 function pesanLead(row) {
-  var wa = row.telepon.replace(/\D/g, "").replace(/^0/, "62");
   var ringkas = row.pesan.length > 800 ? row.pesan.slice(0, 800) + "..." : row.pesan;
   return (
     "Lead baru dari arasinusa.co.id\n\n" +
@@ -88,9 +87,7 @@ function pesanLead(row) {
     "Email: " + row.email + "\n" +
     "Telepon/WA: " + row.telepon + "\n" +
     "Kebutuhan: " + row.kategori + "\n\n" +
-    ringkas + "\n\n" +
-    (wa ? "Balas via WhatsApp: https://wa.me/" + wa + "\n" : "") +
-    "Sheet: " + SpreadsheetApp.getActiveSpreadsheet().getUrl()
+    ringkas
   );
 }
 
