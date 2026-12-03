@@ -4,9 +4,10 @@ import { afterEach, before, beforeEach, describe, it } from "node:test";
 // env.ts membaca process.env saat diimpor, jadi secret dipasang sebelum modulnya dimuat.
 process.env.FORMS_SHARED_SECRET = "rahasia-uji";
 let handleFormSubmission: typeof import("./handler").handleFormSubmission;
+let clientIp: typeof import("./handler").clientIp;
 let RULES_KONSULTASI: typeof import("./konsultasi").RULES_KONSULTASI;
 before(async () => {
-  ({ handleFormSubmission } = await import("./handler"));
+  ({ handleFormSubmission, clientIp } = await import("./handler"));
   ({ RULES_KONSULTASI } = await import("./konsultasi"));
 });
 
@@ -43,7 +44,7 @@ function kirim(isian: Record<string, string>, { scriptUrl = SCRIPT, headers = {}
   const request = new Request("https://arasinusa.co.id/api/konsultasi", {
     method: "POST",
     body,
-    headers: { host: "arasinusa.co.id", "x-real-ip": `10.0.0.${++nomorIp}`, ...headers },
+    headers: { host: "arasinusa.co.id", "x-forwarded-for": `10.0.0.${++nomorIp}`, ...headers },
   });
   return handleFormSubmission(request, { label: "konsultasi", scriptUrl, rules: RULES_KONSULTASI });
 }
@@ -109,5 +110,39 @@ describe("handleFormSubmission konsultasi", () => {
     jawabanScript = () => Response.json({ status: "ok", telegram: "failed" });
     const res = await kirim(ISIAN);
     assert.equal(res.status, 200);
+  });
+});
+
+describe("clientIp", () => {
+  const ip = (headers: Record<string, string>) => clientIp(new Request("https://arasinusa.co.id/", { headers }));
+
+  it("memakai ruas terakhir X-Forwarded-For, yang ditambahkan LiteSpeed", () => {
+    assert.equal(ip({ "x-forwarded-for": "1.1.1.1, 203.0.113.7" }), "203.0.113.7");
+    assert.equal(ip({ "x-forwarded-for": "203.0.113.7" }), "203.0.113.7");
+  });
+
+  it("mengabaikan X-Real-IP, yang di hosting ini ditulis pengirim", () => {
+    assert.equal(ip({ "x-real-ip": "6.6.6.6", "x-forwarded-for": "203.0.113.7" }), "203.0.113.7");
+    assert.equal(ip({ "x-real-ip": "6.6.6.6" }), null);
+  });
+
+  it("ruas kosong dan spasi dibuang", () => {
+    assert.equal(ip({ "x-forwarded-for": " 1.1.1.1 , 203.0.113.7 , " }), "203.0.113.7");
+    assert.equal(ip({ "x-forwarded-for": " , " }), null);
+  });
+});
+
+describe("batas laju tidak bisa dilewati dengan header karangan", () => {
+  // Meniru uji produksi 3 Desember 2026: LiteSpeed menambahkan IP asli di ujung
+  // X-Forwarded-For, apa pun yang dikirim pengirim di depannya atau di X-Real-IP.
+  const ASLI = "198.51.100.23";
+  const status = async (headers: Record<string, string>) => (await kirim(ISIAN, { headers })).status;
+
+  it("X-Real-IP dan ruas pertama X-Forwarded-For yang berganti tiap kiriman tetap kena 429", async () => {
+    const hasil: number[] = [];
+    for (let i = 1; i <= 8; i++) {
+      hasil.push(await status({ "x-real-ip": `10.2.${i}.1`, "x-forwarded-for": `10.3.${i}.1, ${ASLI}` }));
+    }
+    assert.deepEqual(hasil, [200, 200, 200, 200, 200, 429, 429, 429]);
   });
 });
