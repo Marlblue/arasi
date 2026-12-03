@@ -7,6 +7,7 @@ import { site, waLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Hubungi Kami",
   description: "Semua tautan PT Arasi Nusantara Perkasa dalam satu halaman: form konsultasi, email, telepon, dan lokasi kantor serta workshop di Cikarang.",
+  alternates: { canonical: "/hubungi" },
 };
 
 export default function Hubungi() {
@@ -25,6 +26,12 @@ export default function Hubungi() {
               Cikarang Selatan, Kab. Bekasi
             </p>
           </header>
+          {/* Form langsung di halaman ini, paling atas tepat di bawah identitas: permintaan
+              client, supaya pengunjung dari bio media sosial langsung melihatnya tanpa pindah ke
+              beranda atau menggulir. Kotak layanan di bawah memilih kategorinya lewat #kontak. */}
+          <section id="kontak" aria-label="Form konsultasi">
+            <FormKonsultasi judul="h2" />
+          </section>
           <ul className="lt-list" aria-label="Tautan utama">
             {site.whatsapp && (
               <li>
@@ -93,11 +100,6 @@ export default function Hubungi() {
                 </QuoteLink>
               </li>
             </ul>
-          </section>
-          {/* Form langsung di halaman ini: permintaan client, supaya pengunjung dari bio media
-              sosial tidak perlu pindah ke beranda. Kotak layanan di atas memilih kategorinya. */}
-          <section id="kontak" aria-label="Form konsultasi">
-            <FormKonsultasi judul="h2" />
           </section>
           <section aria-labelledby="lt-langsung">
             <h2 id="lt-langsung" className="lt-label">Hubungi langsung</h2>

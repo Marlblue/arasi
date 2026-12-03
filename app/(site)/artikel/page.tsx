@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Artikel",
   description:
     "Catatan teknis tim engineering PT Arasi Nusantara Perkasa seputar jig, otomasi, perawatan, dan machining.",
+  alternates: { canonical: "/artikel" },
 };
 
 export default async function DaftarArtikel() {

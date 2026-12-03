@@ -9,6 +9,9 @@ for (const path of halaman) {
     await page.goto(path);
     await expect(page.locator("h1")).toHaveCount(1);
     expect(galat).toEqual([]);
+    // Canonical per halaman, bukan di layout: di layout semua halaman akan menunjuk ke beranda.
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    expect(new URL(canonical ?? "").pathname).toBe(path);
   });
 }
 
@@ -42,6 +45,10 @@ test("tombol penawaran mengisi form kontak", async ({ page }) => {
 
 test("kotak layanan di halaman Hubungi memilih kebutuhan di form yang sama", async ({ page }) => {
   await page.goto("/hubungi");
+  // Form paling atas (permintaan client): di atas daftar tautan dan kotak layanan.
+  const atasForm = (await page.locator("#kontak").boundingBox())?.y ?? Infinity;
+  const atasKotak = (await page.locator(".lt-boxes").boundingBox())?.y ?? -Infinity;
+  expect(atasForm).toBeLessThan(atasKotak);
   await page.getByRole("link", { name: "Otomasi & Robotik" }).click();
   await expect(page).toHaveURL(/\/hubungi#kontak$/);
   await expect(page.locator("#kontak select")).toHaveValue("Otomasi & Integrasi Robotik");

@@ -60,9 +60,11 @@ scripts/              Perakit bundel cPanel, gerbang audit, backup Sanity, serve
 
 Gambar baru masuk ke `public/assets/img/` dan dirujuk dengan `/assets/img/...`.
 
-Form kontak belum punya server penerima: tombol kirim membuka aplikasi email pengunjung
-(`mailto:`) dengan pesan yang sudah terisi. Tombol "Minta penawaran" dan pilihan di
-halaman Hubungi ikut mengisi form itu.
+Form kontak dikirim ke `/api/konsultasi`, yang meneruskannya ke Google Sheet dan Telegram
+tim (lihat bagian form di bawah). Selama `KONSULTASI_SCRIPT_URL` belum diisi di server,
+tombol kirim membuka aplikasi email pengunjung (`mailto:`) dengan pesan yang sudah terisi.
+Tombol "Minta penawaran" dan kotak layanan di halaman Hubungi ikut mengisi form itu. Di
+halaman Hubungi, form-nya ada paling atas, tepat di bawah logo.
 
 URL situs lama (`/produk.html`, `/tentang.html`, dan sebagainya) diarahkan ke alamat
 barunya di `next.config.ts`. Artikel situs lama adalah contoh dari draf desain dan sudah

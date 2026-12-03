@@ -7,6 +7,7 @@ import Slider from "@/components/Slider";
 export const metadata: Metadata = {
   title: "Solusi Industri",
   description: "Jig & fixture custom, otomasi dan integrasi robotik, machining dan fabrikasi, serta conveyor dan modifikasi fasilitas produksi.",
+  alternates: { canonical: "/solusi-industri" },
 };
 
 export default function SolusiIndustri() {

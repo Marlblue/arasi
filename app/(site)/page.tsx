@@ -16,6 +16,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: { absolute: "PT Arasi Nusantara Perkasa | Engineering, Machining, Fabrikasi & General Supply Cikarang" },
   description: "PT Arasi Nusantara Perkasa: jig & fixture, machining, fabrikasi, integrasi otomasi, dan pengadaan barang industri untuk pabrik di Cikarang dan sekitarnya.",
+  alternates: { canonical: "/" },
 };
 
 const [testiUtama, ...testiLain] = testimoni;
