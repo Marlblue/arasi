@@ -52,7 +52,5 @@ layanan asalnya: menghapus berkasnya saja tidak cukup.
 
 - Nomor WhatsApp belum ada. Isi `whatsapp` di `lib/site.ts`: tombol WhatsApp melayang dan
   baris "Chat WhatsApp" di `/hubungi` baru muncul setelah terisi.
-- Form konsultasi menunggu Apps Script dipasang (`KONSULTASI_SCRIPT_URL` di cPanel); sampai
-  saat itu form jatuh ke `mailto:`. Lihat README bagian "Form konsultasi".
 - Nama di testimoni beranda berasal dari draf Stitch dan belum dikonfirmasi client.
 - Project Sanity sudah dibuat (ID `p81y3o8o`, dataset `production`), tapi belum ada artikel.
