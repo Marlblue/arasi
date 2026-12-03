@@ -4,6 +4,7 @@ import KontakSection from "@/components/KontakSection";
 export const metadata: Metadata = {
   title: "Tentang Kami",
   description: "Profil, visi misi, fasilitas mesin, serta alamat kantor dan workshop PT Arasi Nusantara Perkasa di Cikarang Selatan.",
+  alternates: { canonical: "/tentang-kami" },
 };
 
 export default function TentangKami() {

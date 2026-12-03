@@ -5,6 +5,7 @@ import DaftarProyek from "@/components/DaftarProyek";
 export const metadata: Metadata = {
   title: "Portofolio Proyek",
   description: "Proyek jig & fixture, fabrikasi, otomasi, dan modifikasi fasilitas yang dikerjakan PT Arasi Nusantara Perkasa untuk pabrik klien.",
+  alternates: { canonical: "/portofolio" },
 };
 
 export default function Portofolio() {

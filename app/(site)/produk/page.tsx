@@ -5,6 +5,7 @@ import KatalogProduk from "@/components/KatalogProduk";
 export const metadata: Metadata = {
   title: "Produk Industri",
   description: "Pengadaan komponen listrik, pneumatik, hidrolik, transmisi, pelumas, perkakas, dan custom part untuk kebutuhan produksi dan perawatan pabrik.",
+  alternates: { canonical: "/produk" },
 };
 
 export default function Produk() {
