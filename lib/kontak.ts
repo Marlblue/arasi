@@ -33,7 +33,7 @@ export type JawabanKirim = { ok: true } | { ok: false; belumSiap: true } | { ok:
 const GAGAL_JARINGAN = "Koneksi terputus sebelum permintaan terkirim. Silakan coba lagi.";
 
 /** POST isi form ke /api/konsultasi dan terjemahkan jawabannya untuk tampilan form. */
-/** Nama kolom seperti yang tertulis di label form (components/KontakSection.tsx). */
+/** Nama kolom seperti yang tertulis di label form (components/FormKonsultasi.tsx). */
 const LABEL_KOLOM: Record<string, string> = {
   nama: "Nama lengkap",
   perusahaan: "Perusahaan",
@@ -68,6 +68,6 @@ export function kebutuhanDariUrl(search: string): string | null {
   return nilai && (kebutuhan as readonly string[]).includes(nilai) ? nilai : null;
 }
 
-/** Event yang dikirim tombol "Minta penawaran" ke form kontak di halaman yang sama. */
+/** Event yang dikirim tombol "Minta penawaran" dan kotak layanan /hubungi ke form di halaman yang sama. */
 export const EVENT_PENAWARAN = "arasi:minta-penawaran";
-export type DetailPenawaran = { quote: string; kategori?: string };
+export type DetailPenawaran = { quote?: string; kategori?: string };

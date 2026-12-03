@@ -40,9 +40,15 @@ test("tombol penawaran mengisi form kontak", async ({ page }) => {
   await expect(page.locator("#kontak textarea")).toHaveValue(/^Mohon penawaran untuk: Schneider Electric/);
 });
 
-test("pilihan kebutuhan dari halaman Hubungi terbawa ke form", async ({ page }) => {
+test("kotak layanan di halaman Hubungi memilih kebutuhan di form yang sama", async ({ page }) => {
   await page.goto("/hubungi");
   await page.getByRole("link", { name: "Otomasi & Robotik" }).click();
+  await expect(page).toHaveURL(/\/hubungi#kontak$/);
+  await expect(page.locator("#kontak select")).toHaveValue("Otomasi & Integrasi Robotik");
+});
+
+test("link lama ?kebutuhan= tetap memilih kategori", async ({ page }) => {
+  await page.goto("/?kebutuhan=Otomasi%20%26%20Integrasi%20Robotik#kontak");
   await expect(page.locator("#kontak select")).toHaveValue("Otomasi & Integrasi Robotik");
 });
 
@@ -81,17 +87,19 @@ async function isiForm(page: import("@playwright/test").Page) {
   await form.getByRole("button", { name: /Kirim permintaan/ }).click();
 }
 
-test("form konsultasi terkirim ke server dan memberi tahu pengunjung", async ({ page }) => {
-  let dikirim: string | null = null;
-  await page.route("**/api/konsultasi", (route) => {
-    dikirim = route.request().postData();
-    return route.fulfill({ json: { ok: true } });
+for (const url of ["/produk", "/hubungi"]) {
+  test(`form konsultasi di ${url} terkirim ke server dan memberi tahu pengunjung`, async ({ page }) => {
+    let dikirim: string | null = null;
+    await page.route("**/api/konsultasi", (route) => {
+      dikirim = route.request().postData();
+      return route.fulfill({ json: { ok: true } });
+    });
+    await page.goto(url);
+    await isiForm(page);
+    await expect(page.locator("#kontak [role=status]")).toContainText("sudah kami terima");
+    expect(dikirim).toContain("PT Contoh");
   });
-  await page.goto("/produk");
-  await isiForm(page);
-  await expect(page.locator("#kontak [role=status]")).toContainText("sudah kami terima");
-  expect(dikirim).toContain("PT Contoh");
-});
+}
 
 test("form konsultasi gagal: pesan server dan kontak cadangan tampil", async ({ page }) => {
   await page.route("**/api/konsultasi", (route) =>
