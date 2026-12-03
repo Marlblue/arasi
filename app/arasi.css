@@ -508,7 +508,10 @@ figure:hover > .media img { transform: scale(1.04); }
 
 .lt-tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: .625rem; }
 .lt-tile { display: grid; justify-items: center; gap: .375rem; padding: .875rem .25rem; text-align: center; background: #fff; border: 1px solid var(--line-soft); border-radius: 14px; font-size: .75rem; font-weight: 700; color: var(--navy); transition: transform .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease); }
-.lt-tile .material-symbols-outlined { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #EEF2F8; font-size: 21px; }
+/* Lingkarannya di pembungkus, bukan di span ikon: CSS Material Symbols dari Google Fonts
+   memasang display dan line-height sendiri, jadi glyph-nya menempel di atas lingkaran. */
+.lt-tile-ico { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #EEF2F8; }
+.lt-tile-ico .material-symbols-outlined { font-size: 21px; line-height: 1; }
 .lt-tile:hover { transform: translateY(-2px); border-color: rgba(0,31,75,.3); box-shadow: 0 10px 22px -14px rgba(0,31,75,.4); }
 
 .lt-loc-card { background: #fff; border: 1px solid var(--line-soft); border-radius: 16px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,31,75,.06); }

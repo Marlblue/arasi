@@ -97,13 +97,17 @@ export default function Hubungi() {
             <ul className="lt-tiles">
               <li>
                 <a className="lt-tile" href="mailto:admin@arasinusa.co.id">
-                  <span className="material-symbols-outlined" aria-hidden="true">mail</span>
+                  <span className="lt-tile-ico" aria-hidden="true">
+                    <span className="material-symbols-outlined">mail</span>
+                  </span>
                   Email
                 </a>
               </li>
               <li>
                 <a className="lt-tile" href="tel:+622189774919">
-                  <span className="material-symbols-outlined" aria-hidden="true">call</span>
+                  <span className="lt-tile-ico" aria-hidden="true">
+                    <span className="material-symbols-outlined">call</span>
+                  </span>
                   Telepon
                 </a>
               </li>
