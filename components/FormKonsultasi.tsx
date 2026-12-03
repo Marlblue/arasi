@@ -8,6 +8,28 @@ import { kebutuhan, site } from "@/lib/site";
 
 const tanpaLangganan = () => () => {};
 
+type Kolom = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+
+// Gelembung validasi bawaan browser berbahasa Inggris, hanya menunjuk satu kolom, lalu hilang
+// sendiri. Pesan di bawah kolom tetap terlihat sampai diperbaiki dan menyebut caranya.
+const pesanKosong: Record<string, string> = {
+  nama: "Nama lengkap belum diisi.",
+  perusahaan: "Nama perusahaan belum diisi.",
+  email: "Email kantor belum diisi.",
+  telepon: "Nomor telepon belum diisi.",
+  pesan: "Ceritakan singkat kebutuhan Anda.",
+};
+
+function cekKolom(el: Kolom): string {
+  const v = el.validity;
+  if (v.valid) return "";
+  if (v.valueMissing) return pesanKosong[el.name] ?? "Kolom ini belum diisi.";
+  if (v.tooShort) return `Minimal ${(el as HTMLInputElement).minLength} huruf.`;
+  if (v.typeMismatch) return "Format email belum benar, contoh: nama@perusahaan.co.id.";
+  if (v.patternMismatch) return "Isi 8 sampai 20 angka; boleh memakai +, spasi, atau tanda hubung.";
+  return el.validationMessage;
+}
+
 // Dipakai di bagian kontak tiap halaman dan di /hubungi. Lebar kolomnya berbeda jauh, jadi
 // tata letak dua kolom mengikuti lebar form (container query), bukan lebar layar.
 export default function FormKonsultasi({ judul: Judul = "h3" }: { judul?: "h2" | "h3" }) {
@@ -26,6 +48,7 @@ export default function FormKonsultasi({ judul: Judul = "h3" }: { judul?: "h2" |
   // "email" = Sheet belum dipasang, isi dibuka di aplikasi email pengunjung.
   const [hasil, setHasil] = useState<"" | "kirim" | "ok" | "email" | "gagal">("");
   const [galat, setGalat] = useState("");
+  const [galatKolom, setGalatKolom] = useState<Record<string, string>>({});
   const status = useRef<HTMLDivElement>(null);
   // Satu penanda per isi form: kiriman ulang setelah timeout tidak menulis baris ganda di Sheet.
   const penanda = useRef("");
@@ -35,7 +58,11 @@ export default function FormKonsultasi({ judul: Judul = "h3" }: { judul?: "h2" |
       const { quote, kategori: k } = (e as CustomEvent<DetailPenawaran>).detail;
       if (k) setKategori(k);
       // Kotak layanan di /hubungi hanya memilih kategori; pesan yang sudah diketik jangan ditimpa.
-      if (quote) setPesan(`Mohon penawaran untuk: ${quote}\nJumlah / spesifikasi: `);
+      if (quote) {
+        setPesan(`Mohon penawaran untuk: ${quote}\nJumlah / spesifikasi: `);
+        // Pesan terisi lewat state, bukan ketikan, jadi onInput tidak sempat menghapus galatnya.
+        setGalatKolom((g) => ({ ...g, pesan: "" }));
+      }
     };
     window.addEventListener(EVENT_PENAWARAN, isi);
     return () => window.removeEventListener(EVENT_PENAWARAN, isi);
@@ -45,13 +72,50 @@ export default function FormKonsultasi({ judul: Judul = "h3" }: { judul?: "h2" |
     if (hasil && hasil !== "kirim") status.current?.focus();
   }, [hasil]);
 
+  // Props yang menghubungkan kolom dengan pesan galatnya untuk pembaca layar.
+  const tandai = (n: string) => ({
+    "aria-invalid": galatKolom[n] ? true : undefined,
+    "aria-describedby": galatKolom[n] ? f(`${n}-galat`) : undefined,
+  });
+  const galatDi = (n: string) =>
+    galatKolom[n] ? (
+      <p className="field-err" id={f(`${n}-galat`)}>
+        <span className="material-symbols-outlined" aria-hidden="true">
+          error
+        </span>
+        {galatKolom[n]}
+      </p>
+    ) : null;
+
   return (
     <form
-      className="@container surface bg-white text-[#0F172A] rounded-lg p-6 md:p-8 grid gap-5"
+      className="@container surface form-konsultasi bg-white text-[#0F172A] p-6 md:p-8 grid gap-5"
+      noValidate
+      // Pesan galat yang sudah tampil ikut hilang begitu isinya benar, tanpa menunggu kirim ulang.
+      onInput={(e) => {
+        const el = e.target as Kolom;
+        if (!galatKolom[el.name]) return;
+        setGalatKolom((g) => ({ ...g, [el.name]: cekKolom(el) }));
+      }}
       onSubmit={async (e) => {
         e.preventDefault();
         const form = e.currentTarget;
-        if (!form.reportValidity() || hasil === "kirim") return;
+        if (hasil === "kirim") return;
+        const salah: Record<string, string> = {};
+        let pertama: Kolom | null = null;
+        for (const el of Array.from(form.elements) as Kolom[]) {
+          if (!el.name || !el.willValidate) continue;
+          const m = cekKolom(el);
+          if (m) {
+            salah[el.name] = m;
+            pertama ??= el;
+          }
+        }
+        setGalatKolom(salah);
+        if (pertama) {
+          pertama.focus();
+          return;
+        }
         const d = new FormData(form);
         d.set("kategori", kategori);
         d.set("pesan", pesan);
@@ -92,19 +156,22 @@ export default function FormKonsultasi({ judul: Judul = "h3" }: { judul?: "h2" |
           <label htmlFor={f("nama")}>
             Nama lengkap <span className="req">*</span>
           </label>
-          <input id={f("nama")} name="nama" type="text" autoComplete="name" minLength={2} maxLength={80} required />
+          <input id={f("nama")} name="nama" {...tandai("nama")} type="text" autoComplete="name" minLength={2} maxLength={80} required />
+          {galatDi("nama")}
         </div>
         <div className="field">
           <label htmlFor={f("perusahaan")}>
             Perusahaan <span className="req">*</span>
           </label>
-          <input id={f("perusahaan")} name="perusahaan" type="text" autoComplete="organization" minLength={2} maxLength={120} required />
+          <input id={f("perusahaan")} name="perusahaan" {...tandai("perusahaan")} type="text" autoComplete="organization" minLength={2} maxLength={120} required />
+          {galatDi("perusahaan")}
         </div>
         <div className="field">
           <label htmlFor={f("email")}>
             Email kantor <span className="req">*</span>
           </label>
-          <input id={f("email")} name="email" type="email" autoComplete="email" maxLength={120} required />
+          <input id={f("email")} name="email" {...tandai("email")} type="email" autoComplete="email" maxLength={120} required />
+          {galatDi("email")}
         </div>
         <div className="field">
           <label htmlFor={f("telepon")}>
@@ -113,6 +180,7 @@ export default function FormKonsultasi({ judul: Judul = "h3" }: { judul?: "h2" |
           <input
             id={f("telepon")}
             name="telepon"
+            {...tandai("telepon")}
             type="tel"
             inputMode="tel"
             autoComplete="tel"
@@ -120,6 +188,7 @@ export default function FormKonsultasi({ judul: Judul = "h3" }: { judul?: "h2" |
             placeholder="08xx xxxx xxxx"
             required
           />
+          {galatDi("telepon")}
         </div>
       </div>
       <div className="field">
@@ -137,6 +206,7 @@ export default function FormKonsultasi({ judul: Judul = "h3" }: { judul?: "h2" |
         <textarea
           id={f("pesan")}
           name="pesan"
+          {...tandai("pesan")}
           rows={4}
           maxLength={3000}
           required
@@ -144,6 +214,7 @@ export default function FormKonsultasi({ judul: Judul = "h3" }: { judul?: "h2" |
           onChange={(e) => setPesan(e.target.value)}
           placeholder="Proses, part, material, jumlah, atau masalah yang ingin diselesaikan."
         />
+        {galatDi("pesan")}
       </div>
       {/* Jebakan bot: tersembunyi dari pengunjung dan pembaca layar. */}
       <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
