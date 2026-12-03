@@ -58,8 +58,23 @@ function isCrossSiteRequest(request: Request): boolean {
   }
 }
 
-function jsonError(error: string, status: number): Response {
-  return Response.json({ ok: false, error }, { status });
+function jsonError(error: string, status: number, kode?: string): Response {
+  return Response.json({ ok: false, error, ...(kode && { kode }) }, { status });
+}
+
+/**
+ * Jenis kegagalan Apps Script dalam satu kata, ikut di jawaban 502. Log Passenger di hosting
+ * hanya terbaca lewat SSH, jadi tanpa ini penyebab form gagal tidak bisa dicek dari luar.
+ * Sengaja hanya kategori: alasan mentah bisa memuat potongan HTML atau URL script.
+ */
+export function kodeGagal(reason: string, timedOut?: boolean): string {
+  if (timedOut) return "timeout";
+  if (reason === "unauthorized" || reason === "busy") return reason;
+  const http = /^HTTP (\d{3})$/.exec(reason);
+  if (http) return `http-${http[1]}`;
+  if (reason.startsWith("respons bukan JSON")) return "bukan-json";
+  if (reason.startsWith("respons tidak terduga")) return "tak-terduga";
+  return "jaringan";
 }
 
 /**
@@ -122,7 +137,11 @@ export async function handleFormSubmission(request: Request, { label, scriptUrl,
         : `Form "${label}" GAGAL menyimpan ke Sheet: ${result.reason}. Pengunjung melihat pesan gagal. ` +
             `Kalau alasannya "unauthorized", FORMS_SHARED_SECRET dan Script Property SHARED_SECRET tidak sama.`,
     );
-    return jsonError("Pengiriman gagal diproses. Silakan coba lagi, atau hubungi kami lewat email atau telepon.", 502);
+    return jsonError(
+      "Pengiriman gagal diproses. Silakan coba lagi, atau hubungi kami lewat email atau telepon.",
+      502,
+      kodeGagal(result.reason, result.timedOut),
+    );
   }
   if (result.telegramFailed) {
     console.error(`[${label}] tersimpan di Sheet, tapi notifikasi Telegram-nya gagal`);

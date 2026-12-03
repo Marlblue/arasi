@@ -88,6 +88,15 @@ describe("handleFormSubmission konsultasi", () => {
     jawabanScript = () => Response.json({ status: "error", error: "unauthorized" });
     const res = await kirim(ISIAN);
     assert.equal(res.status, 502);
+    assert.equal(((await res.json()) as { kode: string }).kode, "unauthorized");
+  });
+
+  it("halaman HTML dari Apps Script dilaporkan sebagai bukan-json tanpa isi mentahnya", async () => {
+    jawabanScript = () => new Response("<!DOCTYPE html><title>Error</title>", { status: 200 });
+    const res = await kirim(ISIAN);
+    const body = (await res.json()) as { kode: string };
+    assert.equal(body.kode, "bukan-json");
+    assert.ok(!JSON.stringify(body).includes("DOCTYPE"));
   });
 
   it("notifikasi Telegram gagal tidak membatalkan kiriman yang sudah tersimpan", async () => {
