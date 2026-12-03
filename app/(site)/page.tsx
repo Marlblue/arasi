@@ -6,6 +6,7 @@ import QuoteLink from "@/components/QuoteLink";
 import Slider from "@/components/Slider";
 import ToolsCarousel from "@/components/ToolsCarousel";
 import { serializeJsonLd } from "@/lib/artikel";
+import { produkUnggulan, testimoni } from "@/lib/beranda";
 import { faq } from "@/lib/faq";
 import { getLatestArticles } from "@/lib/sanity/queries";
 
@@ -16,6 +17,8 @@ export const metadata: Metadata = {
   title: { absolute: "PT Arasi Nusantara Perkasa | Engineering, Machining, Fabrikasi & General Supply Cikarang" },
   description: "PT Arasi Nusantara Perkasa: jig & fixture, machining, fabrikasi, integrasi otomasi, dan pengadaan barang industri untuk pabrik di Cikarang dan sekitarnya.",
 };
+
+const [testiUtama, ...testiLain] = testimoni;
 
 export default async function Beranda() {
   const artikel = await getLatestArticles(3);
@@ -331,46 +334,18 @@ export default async function Beranda() {
             <Link className="btn btn-outline" href="/produk">Lihat katalog produk</Link>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 m-compact">
-            <article className="card flex flex-col">
-              <div className="media contain ratio-4-3 border-b border-[#E6EAF0]">
-                <img src="/assets/img/barang/schneider.jpg" alt="MCCB Schneider Electric" loading="lazy" />
-              </div>
-              <div className="card-pad flex-1 flex flex-col">
-                <h3 className="h-card">Standard parts</h3>
-                <p className="body-sm mt-2 flex-1">Komponen listrik dan kontrol: circuit breaker, kontaktor, relay, push button, sensor, dan HMI.</p>
-                <QuoteLink quote="Standard parts (komponen listrik &amp; kontrol)" kategori="Pengadaan Produk / Suku Cadang" className="btn btn-outline btn-sm mt-5">Minta penawaran</QuoteLink>
-              </div>
-            </article>
-            <article className="card flex flex-col">
-              <div className="media contain ratio-4-3 border-b border-[#E6EAF0]">
-                <img src="/assets/img/barang/makita.jpg" alt="Blower cordless Makita dengan baterai dan charger" loading="lazy" />
-              </div>
-              <div className="card-pad flex-1 flex flex-col">
-                <h3 className="h-card">Hand &amp; power tools</h3>
-                <p className="body-sm mt-2 flex-1">Perkakas tangan, cordless power tools, dan toolkit untuk workshop serta lini perakitan.</p>
-                <QuoteLink quote="Hand &amp; power tools" kategori="Pengadaan Produk / Suku Cadang" className="btn btn-outline btn-sm mt-5">Minta penawaran</QuoteLink>
-              </div>
-            </article>
-            <article className="card flex flex-col">
-              <div className="media contain ratio-4-3 border-b border-[#E6EAF0]">
-                <img src="/assets/img/barang/festo.jpg" alt="Silinder pneumatik Festo" loading="lazy" />
-              </div>
-              <div className="card-pad flex-1 flex flex-col">
-                <h3 className="h-card">Pneumatik, valve &amp; pompa</h3>
-                <p className="body-sm mt-2 flex-1">Silinder, valve, pompa hidrolik, filter udara, dan komponen sistem perpipaan.</p>
-                <QuoteLink quote="Pneumatik, valve &amp; pompa" kategori="Pengadaan Produk / Suku Cadang" className="btn btn-outline btn-sm mt-5">Minta penawaran</QuoteLink>
-              </div>
-            </article>
-            <article className="card flex flex-col">
-              <div className="media contain ratio-4-3 border-b border-[#E6EAF0]">
-                <img src="/assets/img/barang/baut-titanium.jpg" alt="Baut titanium M14 custom" loading="lazy" />
-              </div>
-              <div className="card-pad flex-1 flex flex-col">
-                <h3 className="h-card">Custom parts</h3>
-                <p className="body-sm mt-2 flex-1">Part custom presisi, dies, punch tooling, dan komponen mekanikal sesuai gambar Anda.</p>
-                <QuoteLink quote="Custom parts sesuai gambar" kategori="Machining &amp; Fabrikasi Custom" className="btn btn-outline btn-sm mt-5">Minta penawaran</QuoteLink>
-              </div>
-            </article>
+            {produkUnggulan.map((p) => (
+              <article key={p.judul} className="card flex flex-col">
+                <div className="media contain ratio-4-3 border-b border-[#E6EAF0]">
+                  <img src={p.gambar} alt={p.alt} loading="lazy" />
+                </div>
+                <div className="card-pad flex-1 flex flex-col">
+                  <h3 className="h-card">{p.judul}</h3>
+                  <p className="body-sm mt-2 flex-1">{p.deskripsi}</p>
+                  <QuoteLink {...p.penawaran} className="btn btn-outline btn-sm mt-5">Minta penawaran</QuoteLink>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -414,38 +389,26 @@ export default async function Beranda() {
             <h2 id="testi-judul" className="h-section">Kata klien</h2>
           </div>
           <figure className="card card-pad md:!p-10">
-            <blockquote className="text-xl md:text-[1.75rem] font-semibold leading-snug tracking-tight text-[#001F4B] max-w-4xl text-balance">“Tingkat misposisi berkurang drastis dan setup time menjadi jauh lebih cepat sejak menggunakan jig buatan Arasi.”</blockquote>
+            <blockquote className="text-xl md:text-[1.75rem] font-semibold leading-snug tracking-tight text-[#001F4B] max-w-4xl text-balance">“{testiUtama.kutipan}”</blockquote>
             <figcaption className="mt-6 text-[15px]">
-              <span className="font-bold">Bambang Haryanto</span>
-              <span className="text-[#3F4654]">· Production Engineering Manager,</span>
-              <span className="client !text-[15px]">PT Shin Heung Indonesia</span>
+              {/* Spasi ditulis eksplisit: JSX membuang spasi antar elemen yang dipisah baris baru,
+                  dan versi sebelumnya tampil "Bambang Haryanto· ...Manager,PT Shin Heung". */}
+              <span className="font-bold">{testiUtama.nama}</span>{" "}
+              <span className="text-[#3F4654]">· {testiUtama.jabatan},</span>{" "}
+              <span className="client !text-[15px]">{testiUtama.perusahaan}</span>
             </figcaption>
           </figure>
           <div className="grid md:grid-cols-3 gap-6 mt-6">
-            <figure className="card card-pad flex flex-col">
-              <blockquote className="body flex-1 !text-[#0F172A]">“Solusi jig nesting dari Arasi presisi dan konsisten memenuhi standar inspeksi CMM kami.”</blockquote>
-              <figcaption className="mt-5 pt-4 border-t border-[#E6EAF0] text-sm">
-                <span className="block font-bold">Hendra Setiawan</span>
-                <span className="block text-[#3F4654]">Plant Manager</span>
-                <span className="client">Precision Tools Service, Inc.</span>
-              </figcaption>
-            </figure>
-            <figure className="card card-pad flex flex-col">
-              <blockquote className="body flex-1 !text-[#0F172A]">“Pengerjaan cepat, dan tim engineering Arasi responsif datang langsung ke pabrik saat asesmen dan trial fitting.”</blockquote>
-              <figcaption className="mt-5 pt-4 border-t border-[#E6EAF0] text-sm">
-                <span className="block font-bold">Rian Wijaya</span>
-                <span className="block text-[#3F4654]">Tooling &amp; Maintenance Specialist</span>
-                <span className="client">PT Indonesia Epson Industry</span>
-              </figcaption>
-            </figure>
-            <figure className="card card-pad flex flex-col">
-              <blockquote className="body flex-1 !text-[#0F172A]">“Integrasi pneumatic clamping dan safety interlock membuat proses operasi jauh lebih aman bagi operator lini.”</blockquote>
-              <figcaption className="mt-5 pt-4 border-t border-[#E6EAF0] text-sm">
-                <span className="block font-bold">Siti Aminah</span>
-                <span className="block text-[#3F4654]">Production Head</span>
-                <span className="client">PT KAO Indonesia</span>
-              </figcaption>
-            </figure>
+            {testiLain.map((t) => (
+              <figure key={t.nama} className="card card-pad flex flex-col">
+                <blockquote className="body flex-1 !text-[#0F172A]">“{t.kutipan}”</blockquote>
+                <figcaption className="mt-5 pt-4 border-t border-[#E6EAF0] text-sm">
+                  <span className="block font-bold">{t.nama}</span>
+                  <span className="block text-[#3F4654]">{t.jabatan}</span>
+                  <span className="client">{t.perusahaan}</span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>
