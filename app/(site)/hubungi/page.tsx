@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import FormKonsultasi from "@/components/FormKonsultasi";
+import QuoteLink from "@/components/QuoteLink";
 import { site, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Hubungi Kami",
-  description: "Semua tautan PT Arasi Nusantara Perkasa dalam satu halaman: formulir konsultasi per kebutuhan, email, telepon, dan lokasi kantor serta workshop di Cikarang.",
+  description: "Semua tautan PT Arasi Nusantara Perkasa dalam satu halaman: form konsultasi, email, telepon, dan lokasi kantor serta workshop di Cikarang.",
 };
 
 export default function Hubungi() {
@@ -49,48 +51,53 @@ export default function Hubungi() {
             <h2 id="lt-konsultasi" className="lt-label">Layanan kami</h2>
             <ul className="lt-boxes">
               <li className="lt-box">
-                <Link href="/?kebutuhan=Jig%20%26%20Fixture%20Custom#kontak">
+                <QuoteLink kategori="Jig & Fixture Custom">
                   <span className="lt-box-img">
                     <img src="/assets/img/real/hd/jig-drl-1-mfg.jpg" alt="" loading="lazy" />
                   </span>
                   <strong>Jig &amp; Fixture Custom</strong>
-                </Link>
+                </QuoteLink>
               </li>
               <li className="lt-box">
-                <Link href="/?kebutuhan=Otomasi%20%26%20Integrasi%20Robotik#kontak">
+                <QuoteLink kategori="Otomasi & Integrasi Robotik">
                   <span className="lt-box-img">
                     <img src="/assets/img/real/agv-unit.jpg" alt="" loading="lazy" />
                   </span>
                   <strong>Otomasi &amp; Robotik</strong>
-                </Link>
+                </QuoteLink>
               </li>
               <li className="lt-box">
-                <Link href="/?kebutuhan=Machining%20%26%20Fabrikasi%20Custom#kontak">
+                <QuoteLink kategori="Machining & Fabrikasi Custom">
                   <span className="lt-box-img">
                     <img src="/assets/img/real/mc-ycm-vmc.jpg" alt="" loading="lazy" />
                   </span>
                   <strong>Machining &amp; Fabrikasi</strong>
-                </Link>
+                </QuoteLink>
               </li>
               <li className="lt-box">
-                <Link href="/?kebutuhan=Conveyor%20%26%20Modifikasi%20Fasilitas#kontak">
+                <QuoteLink kategori="Conveyor & Modifikasi Fasilitas">
                   <span className="lt-box-img">
                     <img src="/assets/img/projects/bypass-conveyor.jpg" alt="" loading="lazy" />
                   </span>
                   <strong>Conveyor &amp; Modifikasi Fasilitas</strong>
-                </Link>
+                </QuoteLink>
               </li>
               <li className="lt-box lt-box-wide">
-                <Link href="/?kebutuhan=Pengadaan%20Produk%20/%20Suku%20Cadang#kontak">
+                <QuoteLink kategori="Pengadaan Produk / Suku Cadang">
                   <span className="lt-box-img lt-box-shelf">
                     <img src="/assets/img/barang/festo.jpg" alt="" loading="lazy" />
                     <img src="/assets/img/barang/mitsubishi.jpg" alt="" loading="lazy" />
                     <img src="/assets/img/barang/makita.jpg" alt="" loading="lazy" />
                   </span>
                   <strong>Pengadaan &amp; Suku Cadang</strong>
-                </Link>
+                </QuoteLink>
               </li>
             </ul>
+          </section>
+          {/* Form langsung di halaman ini: permintaan client, supaya pengunjung dari bio media
+              sosial tidak perlu pindah ke beranda. Kotak layanan di atas memilih kategorinya. */}
+          <section id="kontak" aria-label="Form konsultasi">
+            <FormKonsultasi judul="h2" />
           </section>
           <section aria-labelledby="lt-langsung">
             <h2 id="lt-langsung" className="lt-label">Hubungi langsung</h2>

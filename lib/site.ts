@@ -36,8 +36,8 @@ export const solusiSub = [
   { href: "/solusi-industri#conveyor-modifikasi", label: "Conveyor & Modifikasi Fasilitas" },
 ] as const;
 
-// Pilihan "Jenis kebutuhan" di form kontak. Tombol "Minta penawaran" dan link
-// /?kebutuhan=... dari halaman Hubungi memilih salah satu nilai ini.
+// Pilihan "Jenis kebutuhan" di form kontak. Tombol "Minta penawaran", kotak layanan di
+// /hubungi, dan link ?kebutuhan=... memilih salah satu nilai ini.
 export const kebutuhan = [
   "Jig & Fixture Custom",
   "Otomasi & Integrasi Robotik",
