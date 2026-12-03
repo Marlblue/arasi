@@ -101,21 +101,31 @@ export default function Hubungi() {
           </section>
           <section aria-labelledby="lt-langsung">
             <h2 id="lt-langsung" className="lt-label">Hubungi langsung</h2>
-            <ul className="lt-tiles">
+            {/* Alamat dan nomornya tampil langsung: pengunjung bisa menyalinnya ke email kantor
+                atau ponsel lain tanpa harus membuka aplikasi lewat tautannya dulu. */}
+            <ul className="lt-list">
               <li>
-                <a className="lt-tile" href="mailto:admin@arasinusa.co.id">
-                  <span className="lt-tile-ico" aria-hidden="true">
+                <a className="lt-row" href={`mailto:${site.email}`}>
+                  <span className="lt-ico" aria-hidden="true">
                     <span className="material-symbols-outlined">mail</span>
                   </span>
-                  Email
+                  <span className="lt-row-text">
+                    <small>Email</small>
+                    {site.email}
+                  </span>
+                  <span className="material-symbols-outlined" aria-hidden="true">chevron_right</span>
                 </a>
               </li>
               <li>
-                <a className="lt-tile" href="tel:+622189774919">
-                  <span className="lt-tile-ico" aria-hidden="true">
+                <a className="lt-row" href={site.phoneHref}>
+                  <span className="lt-ico" aria-hidden="true">
                     <span className="material-symbols-outlined">call</span>
                   </span>
-                  Telepon
+                  <span className="lt-row-text">
+                    <small>Telepon kantor</small>
+                    {site.phone}
+                  </span>
+                  <span className="material-symbols-outlined" aria-hidden="true">chevron_right</span>
                 </a>
               </li>
             </ul>

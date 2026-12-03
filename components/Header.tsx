@@ -20,6 +20,11 @@ export default function Header() {
   // Halaman di belakang panel dikunci supaya yang ter-scroll hanya isi menu.
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", buka);
+    // Panel menutupi seluruh layar: tanpa inert, Tab tetap berpindah ke tautan halaman yang
+    // tidak terlihat di belakangnya.
+    document.querySelectorAll("main, footer").forEach((el) => {
+      (el as HTMLElement).inert = buka;
+    });
     if (buka && panel.current) panel.current.scrollTop = 0;
     if (!buka) return;
     const tutupEsc = (e: KeyboardEvent) => {
@@ -82,7 +87,11 @@ export default function Header() {
         <div className="flex items-center gap-2">
           {/* Ke /hubungi (gaya Linktree), tempat pengunjung memilih jalur konsultasi: keputusan
               rapat client 18 November 2026. */}
-          <Link className="btn btn-primary btn-sm header-cta" href="/hubungi">
+          <Link
+            className="btn btn-primary btn-sm header-cta"
+            href="/hubungi"
+            aria-current={pathname === "/hubungi" ? "page" : undefined}
+          >
             Diskusikan Proyek
           </Link>
           <button
@@ -155,7 +164,12 @@ export default function Header() {
               </Link>
             ),
           )}
-          <Link className="btn btn-primary btn-block mt-5" href="/hubungi" onClick={tutup}>
+          <Link
+            className="btn btn-primary btn-block mt-5"
+            href="/hubungi"
+            aria-current={pathname === "/hubungi" ? "page" : undefined}
+            onClick={tutup}
+          >
             Diskusikan Proyek
           </Link>
         </div>
