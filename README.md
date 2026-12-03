@@ -104,7 +104,12 @@ Env aplikasi Node.js di cPanel (dan `.env.local` untuk mencoba di laptop):
 ```
 KONSULTASI_SCRIPT_URL=https://script.google.com/macros/s/.../exec
 FORMS_SHARED_SECRET=...   # sama persis dengan Script Property SHARED_SECRET
+OPS_ALERT_WEBHOOK_URL=... # sama dengan secret GitHub bernama sama
 ```
+
+`OPS_ALERT_WEBHOOK_URL` di cPanel terpisah dari secret GitHub-nya: secret GitHub cuma dipakai
+deploy.yml. Tanpa env ini di cPanel, kabar form gagal simpan dan error server
+(`instrumentation.ts`) cuma tertulis di log Passenger, tanpa peringatan apa pun.
 
 Nama secret-nya beda di dua tempat, nilainya sama: `FORMS_SHARED_SECRET` di cPanel,
 `SHARED_SECRET` di Script properties Apps Script. Kalau form gagal, jawaban `/api/konsultasi`

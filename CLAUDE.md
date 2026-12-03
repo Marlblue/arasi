@@ -52,5 +52,8 @@ layanan asalnya: menghapus berkasnya saja tidak cukup.
 
 - Nomor WhatsApp belum ada. Isi `whatsapp` di `lib/site.ts`: tombol WhatsApp melayang dan
   baris "Chat WhatsApp" di `/hubungi` baru muncul setelah terisi.
-- Nama di testimoni beranda berasal dari draf Stitch dan belum dikonfirmasi client.
+- Nama di testimoni beranda berasal dari draf Stitch dan belum dikonfirmasi client, padahal
+  perusahaannya nyata. Notulen rapat 18 November 2026 poin 5: tim Pak Tommy meninjau ulang
+  dan melengkapinya dengan dokumentasi serah terima. Datanya di `lib/beranda.ts`; jangan
+  menambah testimoni bernama tanpa izin klien.
 - Project Sanity sudah dibuat (ID `p81y3o8o`, dataset `production`), tapi belum ada artikel.
