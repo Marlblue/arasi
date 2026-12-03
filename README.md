@@ -106,6 +106,11 @@ KONSULTASI_SCRIPT_URL=https://script.google.com/macros/s/.../exec
 FORMS_SHARED_SECRET=...   # sama persis dengan Script Property SHARED_SECRET
 ```
 
+Nama secret-nya beda di dua tempat, nilainya sama: `FORMS_SHARED_SECRET` di cPanel,
+`SHARED_SECRET` di Script properties Apps Script. Kalau form gagal, jawaban `/api/konsultasi`
+memuat `kode` (`unauthorized` berarti kedua nilai itu tidak sama, atau nama properti di Apps
+Script salah).
+
 Selama `KONSULTASI_SCRIPT_URL` kosong, form membuka aplikasi email pengunjung (`mailto:`).
 Token bot dan chat ID Telegram disimpan di Script Properties, tidak di repo ini. Kiriman dari
 `pnpm dev` ikut masuk ke Sheet dan Telegram yang sungguhan.
