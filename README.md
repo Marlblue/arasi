@@ -116,6 +116,18 @@ Nama secret-nya beda di dua tempat, nilainya sama: `FORMS_SHARED_SECRET` di cPan
 memuat `kode` (`unauthorized` berarti kedua nilai itu tidak sama, atau nama properti di Apps
 Script salah).
 
+Batas lajunya 5 kiriman per 10 menit per IP, dan IP-nya dibaca dari ruas terakhir
+`X-Forwarded-For` (lihat `clientIp` di `lib/forms/handler.ts`). Setelah pindah hosting atau
+memasang CDN, uji ulang. Kiriman kosong ini ditolak validasi, jadi tidak ada yang masuk ke
+Sheet:
+
+```bash
+for i in 1 2 3 4 5 6 7 8; do curl -s -o /dev/null -w "%{http_code} " -X POST https://arasinusa.co.id/api/konsultasi -H "X-Real-IP: 10.2.$i.1" -H "X-Forwarded-For: 10.3.$i.1" -F x=1; done
+```
+
+Hasil yang benar: lima `400` lalu `429`. Delapan `400` berarti batas lajunya bisa dilewati
+dengan header karangan.
+
 Selama `KONSULTASI_SCRIPT_URL` kosong, form membuka aplikasi email pengunjung (`mailto:`).
 Token bot dan chat ID Telegram disimpan di Script Properties, tidak di repo ini. Kiriman dari
 `pnpm dev` ikut masuk ke Sheet dan Telegram yang sungguhan.

@@ -35,12 +35,23 @@ function isRateLimited(key: string): boolean {
   return recent.length > RATE_MAX;
 }
 
-// X-Real-IP didahulukan: proxy hosting menulisnya sendiri, sedangkan X-Forwarded-For
-// diteruskan mentah dan bisa dikarang pengirim (temuan di nawwaf_friends, 15 Oktober 2026).
+/**
+ * IP pengirim menurut LiteSpeed di depan aplikasi: ruas TERAKHIR `X-Forwarded-For`, yang
+ * ditambahkan proxy sendiri. Ruas sebelumnya dan `X-Real-IP` ditulis pengirim.
+ *
+ * Kebalikan dari nawwaf_friends dan kalih-signature (DomaiNesia), tempat logika ini disalin:
+ * di sana X-Real-IP ditulis proxy. Diuji di produksi 3 Desember 2026: dengan X-Real-IP
+ * palsu, atau X-Forwarded-For palsu saja, delapan kiriman berturut-turut lolos tanpa 429,
+ * sedangkan tanpa header palsu kiriman keenam kena 429. Hosting Niagahoster ini tidak
+ * memasang X-Real-IP sendiri dan tidak ada CDN di depannya. Kalau hosting atau CDN-nya
+ * berubah, uji ulang dengan perintah di README (bagian Form konsultasi).
+ */
 export function clientIp(request: Request): string | null {
-  const realIp = request.headers.get("x-real-ip")?.trim();
-  if (realIp) return realIp;
-  return request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
+  const hops = (request.headers.get("x-forwarded-for") ?? "")
+    .split(",")
+    .map((hop) => hop.trim())
+    .filter(Boolean);
+  return hops.at(-1) ?? null;
 }
 
 // POST berisi FormData tidak butuh preflight CORS, jadi situs lain bisa memasang form
