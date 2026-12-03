@@ -117,7 +117,10 @@ export async function handleFormSubmission(request: Request, { label, scriptUrl,
   const validation = validateFields(form, rules);
   if (!validation.ok) {
     console.warn(`[${label}] isian "${validation.field}" tidak lolos aturan server`);
-    return jsonError("Ada isian yang belum benar. Periksa kembali formulir Anda.", 400);
+    return Response.json(
+      { ok: false, error: "Ada isian yang belum benar. Periksa kembali formulir Anda.", kolom: validation.field },
+      { status: 400 },
+    );
   }
 
   const fields = { ...validation.values };

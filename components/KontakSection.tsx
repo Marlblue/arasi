@@ -139,19 +139,19 @@ export default function KontakSection() {
                 <label htmlFor={f("nama")}>
                   Nama lengkap <span className="req">*</span>
                 </label>
-                <input id={f("nama")} name="nama" type="text" autoComplete="name" required />
+                <input id={f("nama")} name="nama" type="text" autoComplete="name" minLength={2} maxLength={80} required />
               </div>
               <div className="field">
                 <label htmlFor={f("perusahaan")}>
                   Perusahaan <span className="req">*</span>
                 </label>
-                <input id={f("perusahaan")} name="perusahaan" type="text" autoComplete="organization" required />
+                <input id={f("perusahaan")} name="perusahaan" type="text" autoComplete="organization" minLength={2} maxLength={120} required />
               </div>
               <div className="field">
                 <label htmlFor={f("email")}>
                   Email kantor <span className="req">*</span>
                 </label>
-                <input id={f("email")} name="email" type="email" autoComplete="email" required />
+                <input id={f("email")} name="email" type="email" autoComplete="email" maxLength={120} required />
               </div>
               <div className="field">
                 <label htmlFor={f("telepon")}>
@@ -185,6 +185,7 @@ export default function KontakSection() {
                 id={f("pesan")}
                 name="pesan"
                 rows={4}
+                maxLength={3000}
                 required
                 value={pesan}
                 onChange={(e) => setPesan(e.target.value)}

@@ -73,6 +73,12 @@ describe("handleFormSubmission konsultasi", () => {
     assert.equal(keScript.length, 0);
   });
 
+  it("isian satu huruf ditolak dengan nama kolomnya", async () => {
+    const res = await kirim({ ...ISIAN, perusahaan: "1" });
+    assert.equal(res.status, 400);
+    assert.equal(((await res.json()) as { kolom: string }).kolom, "perusahaan");
+  });
+
   it("honeypot terisi dibalas berhasil tanpa diteruskan", async () => {
     const res = await kirim({ ...ISIAN, website: "http://spam" });
     assert.equal(res.status, 200);

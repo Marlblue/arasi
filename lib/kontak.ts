@@ -33,6 +33,16 @@ export type JawabanKirim = { ok: true } | { ok: false; belumSiap: true } | { ok:
 const GAGAL_JARINGAN = "Koneksi terputus sebelum permintaan terkirim. Silakan coba lagi.";
 
 /** POST isi form ke /api/konsultasi dan terjemahkan jawabannya untuk tampilan form. */
+/** Nama kolom seperti yang tertulis di label form (components/KontakSection.tsx). */
+const LABEL_KOLOM: Record<string, string> = {
+  nama: "Nama lengkap",
+  perusahaan: "Perusahaan",
+  email: "Email kantor",
+  telepon: "Telepon / WhatsApp",
+  kategori: "Jenis kebutuhan",
+  pesan: "Ringkasan kebutuhan",
+};
+
 export async function kirimKonsultasi(isi: FormData, kirim: typeof fetch = fetch): Promise<JawabanKirim> {
   let res: Response;
   try {
@@ -40,9 +50,12 @@ export async function kirimKonsultasi(isi: FormData, kirim: typeof fetch = fetch
   } catch {
     return { ok: false, pesan: GAGAL_JARINGAN };
   }
-  const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+  const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; kolom?: string };
   if (res.ok && data.ok) return { ok: true };
   if (res.status === 503 && data.error === "belum-siap") return { ok: false, belumSiap: true };
+  // Server menyebut kolom yang ditolak, supaya pengunjung tidak menebak-nebak.
+  const label = data.kolom ? LABEL_KOLOM[data.kolom] : undefined;
+  if (res.status === 400 && label) return { ok: false, pesan: `Isian "${label}" belum benar. Periksa kembali kolom tersebut.` };
   return { ok: false, pesan: data.error || "Pengiriman gagal diproses. Silakan coba lagi." };
 }
 

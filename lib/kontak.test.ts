@@ -34,6 +34,10 @@ test("kirimKonsultasi menerjemahkan jawaban server", async () => {
   assert.deepEqual(await kirimKonsultasi(isi, jawab(200, { ok: true })), { ok: true });
   assert.deepEqual(await kirimKonsultasi(isi, jawab(503, { ok: false, error: "belum-siap" })), { ok: false, belumSiap: true });
   assert.deepEqual(await kirimKonsultasi(isi, jawab(429, { ok: false, error: "Terlalu banyak." })), { ok: false, pesan: "Terlalu banyak." });
+  assert.deepEqual(await kirimKonsultasi(isi, jawab(400, { ok: false, error: "Ada isian yang belum benar.", kolom: "perusahaan" })), {
+    ok: false,
+    pesan: 'Isian "Perusahaan" belum benar. Periksa kembali kolom tersebut.',
+  });
   const putus = async () => {
     throw new TypeError("network");
   };
