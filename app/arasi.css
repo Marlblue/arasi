@@ -103,11 +103,10 @@ img { max-width: 100%; }
 
 .link-arrow {
   display: inline-flex; align-items: center; gap: .375rem; font-weight: 600; font-size: .9375rem;
-  color: var(--navy); text-decoration: underline; text-decoration-color: transparent;
-  text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s;
+  color: var(--navy); text-decoration: none; transition: color .2s;
 }
 .link-arrow .material-symbols-outlined { font-size: 18px; transition: transform .25s var(--ease); }
-.link-arrow:hover { color: var(--red); text-decoration-color: currentColor; }
+.link-arrow:hover { color: var(--red); }
 .link-arrow:hover .material-symbols-outlined { transform: translateX(3px); }
 .bg-navy .link-arrow { color: #fff; }
 

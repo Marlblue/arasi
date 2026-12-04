@@ -78,11 +78,9 @@ export default function KatalogProduk() {
                 <QuoteLink
                   quote={`${b.brand} ${b.nama}`}
                   kategori="Pengadaan Produk / Suku Cadang"
-                  className="link-arrow group !no-underline !text-sm mt-3"
+                  className="link-arrow !text-sm mt-3"
                 >
-                  <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-current">
-                    Tanya harga
-                  </span>
+                  Tanya harga
                   <span className="material-symbols-outlined" aria-hidden="true">
                     arrow_forward
                   </span>
