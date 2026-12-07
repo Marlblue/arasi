@@ -23,6 +23,11 @@ env:
   APP_DIR: arasinusa # Application root di Setup Node.js App, relatif ke home
   WEB_ROOT: ${{ vars.DEPLOY_PATH || 'public_html' }}
 
+# Tidak ada langkah yang menulis ke repo lewat GITHUB_TOKEN, dan repo ini publik:
+# token dibatasi baca saja supaya action pihak ketiga tidak mewarisi izin tulis.
+permissions:
+  contents: read
+
 jobs:
   deploy:
     # Langkah "Salin file statis" membuang halaman HTML statis lama di web root. Kalau aplikasi
