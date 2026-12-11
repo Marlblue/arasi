@@ -153,6 +153,14 @@ Secrets repo (Settings > Secrets and variables > Actions):
 | `SSH_USERNAME` | Username cPanel |
 | `SSH_PRIVATE_KEY` | Private key tanpa passphrase; public key-nya di-import dan di-Authorize di cPanel > SSH Access |
 | `OPS_ALERT_WEBHOOK_URL` | Webhook grup Telegram, sama dengan repo client lain |
+| `SSH_KNOWN_HOSTS` | Opsional tapi disarankan: keluaran `ssh-keyscan -4 -p <port> <host>` yang dicocokkan dengan sidik jari di cPanel > SSH Access. Tanpa ini host key diterima apa adanya setiap deploy |
+
+Versi baru dirakit di `~/arasinusa.incoming`, lalu ditukar dengan `~/arasinusa`; versi
+sebelumnya disimpan sebagai `~/arasinusa.previous`. Kalau situs tidak membalas setelah
+restart, workflow menukarnya balik sendiri dan build yang gagal disimpan sebagai
+`~/arasinusa.gagal` untuk diperiksa. Rollback manual (misalnya bug yang baru ketahuan
+setelah deploy hijau):
+`cd ~ && rm -rf arasinusa.gagal && mv arasinusa arasinusa.gagal && mv arasinusa.previous arasinusa && touch arasinusa/tmp/restart.txt`.
 
 Variables repo: `NODE_APP_SIAP` (lihat di bawah) dan, kalau web root bukan `public_html`,
 `DEPLOY_PATH`.
