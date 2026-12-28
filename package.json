@@ -14,6 +14,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "tsx --test \"lib/**/*.test.ts\" \"app/**/*.test.ts\" \"scripts/**/*.test.ts\"",
     "test:e2e": "playwright test",
+    "images:variants": "node scripts/generate-image-variants.mjs",
     "build:cpanel": "next build && node scripts/pack-cpanel.mjs",
     "cek:audit": "node scripts/audit-runtime-deps.mjs"
   },
@@ -37,6 +38,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.16",
     "typescript": "^6"

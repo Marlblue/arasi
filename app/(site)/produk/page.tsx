@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import KontakSection from "@/components/KontakSection";
 import KatalogProduk from "@/components/KatalogProduk";
+import Gambar from "@/components/Gambar";
 
 export const metadata: Metadata = {
   title: "Produk Industri",
@@ -24,106 +25,106 @@ export default function Produk() {
           <div className="marquee">
             <div className="marquee-track">
               <div className="marquee-item">
-                <img src="/assets/img/brands/mitsubishi-electric.png" alt="Mitsubishi Electric" />
+                <Gambar src="/assets/img/brands/mitsubishi-electric.png" alt="Mitsubishi Electric" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/shell.png" alt="Shell" />
+                <Gambar src="/assets/img/brands/shell.png" alt="Shell" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/rexroth.png" alt="Bosch Rexroth" />
+                <Gambar src="/assets/img/brands/rexroth.png" alt="Bosch Rexroth" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/misumi.png" alt="MISUMI" />
+                <Gambar src="/assets/img/brands/misumi.png" alt="MISUMI" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/schneider-electric.png" alt="Schneider Electric" />
+                <Gambar src="/assets/img/brands/schneider-electric.png" alt="Schneider Electric" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/fanuc.png" alt="FANUC" />
+                <Gambar src="/assets/img/brands/fanuc.png" alt="FANUC" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/jembo.png" alt="Jembo" />
+                <Gambar src="/assets/img/brands/jembo.png" alt="Jembo" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/bosch.png" alt="Bosch" />
+                <Gambar src="/assets/img/brands/bosch.png" alt="Bosch" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/abb.png" alt="ABB" />
+                <Gambar src="/assets/img/brands/abb.png" alt="ABB" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/makita.png" alt="Makita" />
+                <Gambar src="/assets/img/brands/makita.png" alt="Makita" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/smc.png" alt="SMC" />
+                <Gambar src="/assets/img/brands/smc.png" alt="SMC" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/rotex.png" alt="Rotex" />
+                <Gambar src="/assets/img/brands/rotex.png" alt="Rotex" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/nafco.png" alt="Nafco" />
+                <Gambar src="/assets/img/brands/nafco.png" alt="Nafco" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/festo.png" alt="Festo" />
+                <Gambar src="/assets/img/brands/festo.png" alt="Festo" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/shigatsu.png" alt="Shigatsu" />
+                <Gambar src="/assets/img/brands/shigatsu.png" alt="Shigatsu" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/suiden.png" alt="Suiden" />
+                <Gambar src="/assets/img/brands/suiden.png" alt="Suiden" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/brands/trusco.png" alt="Trusco" />
+                <Gambar src="/assets/img/brands/trusco.png" alt="Trusco" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/mitsubishi-electric.png" alt="" />
+                <Gambar src="/assets/img/brands/mitsubishi-electric.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/shell.png" alt="" />
+                <Gambar src="/assets/img/brands/shell.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/rexroth.png" alt="" />
+                <Gambar src="/assets/img/brands/rexroth.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/misumi.png" alt="" />
+                <Gambar src="/assets/img/brands/misumi.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/schneider-electric.png" alt="" />
+                <Gambar src="/assets/img/brands/schneider-electric.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/fanuc.png" alt="" />
+                <Gambar src="/assets/img/brands/fanuc.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/jembo.png" alt="" />
+                <Gambar src="/assets/img/brands/jembo.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/bosch.png" alt="" />
+                <Gambar src="/assets/img/brands/bosch.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/abb.png" alt="" />
+                <Gambar src="/assets/img/brands/abb.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/makita.png" alt="" />
+                <Gambar src="/assets/img/brands/makita.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/smc.png" alt="" />
+                <Gambar src="/assets/img/brands/smc.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/rotex.png" alt="" />
+                <Gambar src="/assets/img/brands/rotex.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/nafco.png" alt="" />
+                <Gambar src="/assets/img/brands/nafco.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/festo.png" alt="" />
+                <Gambar src="/assets/img/brands/festo.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/shigatsu.png" alt="" />
+                <Gambar src="/assets/img/brands/shigatsu.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/suiden.png" alt="" />
+                <Gambar src="/assets/img/brands/suiden.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/brands/trusco.png" alt="" />
+                <Gambar src="/assets/img/brands/trusco.png" alt="" sizes="152px" />
               </div>
             </div>
           </div>

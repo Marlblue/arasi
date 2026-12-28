@@ -13,43 +13,43 @@ export default function KontakSection() {
             Kirim gambar teknik, sampel, atau ringkasan masalah di lini. Tim engineering kami meninjau, lalu
             menjadwalkan survei ke pabrik bila diperlukan.
           </p>
-          <dl className="mt-8 grid gap-5 text-[15px]">
-            <div className="flex gap-3">
+          <ul className="mt-8 grid gap-5 text-[15px]">
+            <li className="flex gap-3">
               <span className="material-symbols-outlined text-white/80 mt-0.5" aria-hidden="true">
                 mail
               </span>
               <div>
-                <dt className="sr-only">Email</dt>
-                <dd>
+                <span className="sr-only">Email: </span>
+                <span>
                   <a className="font-semibold text-white underline-offset-4 hover:underline" href={`mailto:${site.email}`}>
                     {site.email}
                   </a>
-                </dd>
+                </span>
               </div>
-            </div>
-            <div className="flex gap-3">
+            </li>
+            <li className="flex gap-3">
               <span className="material-symbols-outlined text-white/80 mt-0.5" aria-hidden="true">
                 call
               </span>
               <div>
-                <dt className="sr-only">Telepon</dt>
-                <dd>
+                <span className="sr-only">Telepon: </span>
+                <span>
                   <a className="font-semibold text-white underline-offset-4 hover:underline" href={site.phoneHref}>
                     {site.phone}
                   </a>
-                </dd>
+                </span>
               </div>
-            </div>
-            <div className="flex gap-3">
+            </li>
+            <li className="flex gap-3">
               <span className="material-symbols-outlined text-white/80 mt-0.5" aria-hidden="true">
                 location_on
               </span>
               <div>
-                <dt className="sr-only">Kantor</dt>
-                <dd className="text-[#C9D3E3] leading-relaxed">{site.kantor}</dd>
+                <span className="sr-only">Kantor: </span>
+                <span className="text-[#C9D3E3] leading-relaxed">{site.kantor}</span>
               </div>
-            </div>
-          </dl>
+            </li>
+          </ul>
         </div>
         <div className="lg:col-span-7">
           <FormKonsultasi />

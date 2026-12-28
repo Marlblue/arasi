@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Slider from "@/components/Slider";
 import { kategoriProyek, proyek, type KategoriProyek } from "@/lib/portofolio";
+import Gambar from "./Gambar";
 
 export default function DaftarProyek() {
   const [kategori, setKategori] = useState<KategoriProyek | "all">("all");
@@ -54,7 +55,7 @@ export default function DaftarProyek() {
                 <Slider id={p.slider} className="ratio-4-3 rounded-lg" />
               ) : (
                 <div className={`media ratio-4-3 rounded-lg${p.cad ? " contain border border-[#E6EAF0]" : ""}`}>
-                  <img src={`/assets/img/${p.gambar}`} alt={p.judul} loading="lazy" />
+                  <Gambar src={`/assets/img/${p.gambar}`} alt={p.judul} loading="lazy" sizes="(min-width: 1024px) 400px, 100vw" />
                 </div>
               )}
             </article>

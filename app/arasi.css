@@ -25,7 +25,7 @@
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
@@ -480,9 +480,11 @@ figure:hover > .media img { transform: scale(1.04); }
 .slider .sl-prev { left: 10px; } .slider .sl-next { right: 10px; }
 .slider:hover .sl-btn { opacity: 1; }
 @media (hover: none) { .slider .sl-btn { opacity: 1; width: 32px; height: 32px; } }
-.slider .sl-dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; z-index: 2; pointer-events: none; }
-.slider .sl-dot { pointer-events: auto; width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .6); box-shadow: 0 0 0 1px rgba(0, 31, 75, .25); transition: width .25s var(--ease), background-color .2s; }
-.slider .sl-dot[aria-current="true"] { width: 22px; background: #fff; }
+.slider .sl-dots { position: absolute; left: 0; right: 0; bottom: 2px; display: flex; justify-content: center; z-index: 2; pointer-events: none; }
+/* Tombolnya 24px (batas minimal area sentuh WCAG 2.2), titik yang terlihat tetap 8px lewat ::before. */
+.slider .sl-dot { pointer-events: auto; min-width: 24px; height: 24px; display: grid; place-items: center; }
+.slider .sl-dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .6); box-shadow: 0 0 0 1px rgba(0, 31, 75, .25); transition: width .25s var(--ease), background-color .2s; }
+.slider .sl-dot[aria-current="true"]::before { width: 22px; background: #fff; }
 /* Slider: matikan efek zoom hover kartu supaya geser tetap rapi */
 .slider .slide img, :is(a.card, article.card, li.card, figure.card, .card-hover):hover .slider img, #daftar-proyek .row:hover .slider img { transform: none; }
 
