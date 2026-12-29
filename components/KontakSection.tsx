@@ -13,7 +13,7 @@ export default function KontakSection() {
             Kirim gambar teknik, sampel, atau ringkasan masalah di lini. Tim engineering kami meninjau, lalu
             menjadwalkan survei ke pabrik bila diperlukan.
           </p>
-          <ul className="mt-8 grid gap-5 text-[15px]">
+          <ul className="mt-8 flex flex-col gap-5 text-[15px]">
             <li className="flex gap-3">
               <span className="material-symbols-outlined text-white/80 mt-0.5" aria-hidden="true">
                 mail
