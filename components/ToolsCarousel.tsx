@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Gambar from "./Gambar";
+import { posterGambar } from "@/lib/gambar";
 import { slideTools } from "@/lib/tools";
 
 const slides = slideTools;
@@ -52,7 +54,7 @@ export default function ToolsCarousel() {
                     <video
                       className="w-full h-full object-cover object-center"
                       src={`/assets/video/${s.video}`}
-                      poster={`/assets/img/${s.gambar}`}
+                      poster={posterGambar(`/assets/img/${s.gambar}`)}
                       autoPlay
                       muted
                       loop
@@ -61,7 +63,8 @@ export default function ToolsCarousel() {
                       aria-label={s.alt}
                     />
                   ) : (
-                    <img
+                    <Gambar
+                      sizes="(min-width: 1280px) 1200px, 100vw"
                       alt={s.alt}
                       className={`w-full h-full object-center ${s.utuh ? "object-contain" : "object-cover"}`}
                       src={`/assets/img/${s.gambar}`}

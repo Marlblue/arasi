@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import KontakSection from "@/components/KontakSection";
+import Gambar from "@/components/Gambar";
 
 export const metadata: Metadata = {
   title: "Tentang Kami",
@@ -33,7 +34,7 @@ export default function TentangKami() {
           </div>
           <figure className="lg:col-span-5">
             <div className="media ratio-4-3 rounded-lg">
-              <img src="/assets/img/real/kao-halal-2.jpg" alt="Tim ARASI berdiskusi dengan tim klien di area produksi" className="object-[center_30%]" />
+              <Gambar src="/assets/img/real/kao-halal-2.jpg" alt="Tim ARASI berdiskusi dengan tim klien di area produksi" className="object-[center_30%]" sizes="(min-width: 1024px) 50vw, 100vw" />
             </div>
             <figcaption className="body-sm mt-3">Tim ARASI saat pekerjaan Halal Certify Tools di PT KAO Indonesia.</figcaption>
           </figure>

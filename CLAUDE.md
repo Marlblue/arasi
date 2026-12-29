@@ -14,8 +14,11 @@ memuat hal yang khusus berlaku saat mengedit repo ini. Isi `AGENTS.md` ditulis u
 - Artikel ditulis di Sanity Studio (/studio), bukan di kode.
 - Data yang sering berubah (produk, proyek, kontak) ada di `lib/`, bukan di
   halaman. Ubah datanya, jangan menyalin markup kartu.
-- Gambar memakai `<img>` biasa dari `public/assets/`, bukan `next/image`: optimizer Next
-  di cPanel memicu 508 karena batas proses akun, dan sharp sengaja tidak ikut ke bundel.
+- Gambar di `public/assets/img/` dipasang lewat `components/Gambar.tsx`, bukan `next/image`:
+  optimizer Next di cPanel memicu 508 karena batas proses akun, dan sharp sengaja tidak ikut
+  ke bundel. Setelah menambah atau mengganti gambar, jalankan `pnpm images:variants` dan
+  commit hasilnya; `lib/gambar.test.ts` gagal kalau lupa.
+- Ikon Material Symbols baru wajib ditambahkan ke `lib/ikon.ts`, atau ia tampil sebagai kata.
 
 ## Gaya tulisan
 

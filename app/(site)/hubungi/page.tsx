@@ -3,6 +3,7 @@ import Link from "next/link";
 import FormKonsultasi from "@/components/FormKonsultasi";
 import QuoteLink from "@/components/QuoteLink";
 import { site, waLink } from "@/lib/site";
+import Gambar from "@/components/Gambar";
 
 export const metadata: Metadata = {
   title: "Hubungi Kami",
@@ -60,7 +61,7 @@ export default function Hubungi() {
               <li className="lt-box">
                 <QuoteLink kategori="Jig & Fixture Custom">
                   <span className="lt-box-img">
-                    <img src="/assets/img/real/hd/jig-drl-1-mfg.jpg" alt="" loading="lazy" />
+                    <Gambar src="/assets/img/real/hd/jig-drl-1-mfg.jpg" alt="" loading="lazy" sizes="(min-width: 640px) 280px, 50vw" />
                   </span>
                   <strong>Jig &amp; Fixture Custom</strong>
                 </QuoteLink>
@@ -68,7 +69,7 @@ export default function Hubungi() {
               <li className="lt-box">
                 <QuoteLink kategori="Otomasi & Integrasi Robotik">
                   <span className="lt-box-img">
-                    <img src="/assets/img/real/agv-unit.jpg" alt="" loading="lazy" />
+                    <Gambar src="/assets/img/real/agv-unit.jpg" alt="" loading="lazy" sizes="(min-width: 640px) 280px, 50vw" />
                   </span>
                   <strong>Otomasi &amp; Robotik</strong>
                 </QuoteLink>
@@ -76,7 +77,7 @@ export default function Hubungi() {
               <li className="lt-box">
                 <QuoteLink kategori="Machining & Fabrikasi Custom">
                   <span className="lt-box-img">
-                    <img src="/assets/img/real/mc-ycm-vmc.jpg" alt="" loading="lazy" />
+                    <Gambar src="/assets/img/real/mc-ycm-vmc.jpg" alt="" loading="lazy" sizes="(min-width: 640px) 280px, 50vw" />
                   </span>
                   <strong>Machining &amp; Fabrikasi</strong>
                 </QuoteLink>
@@ -84,7 +85,7 @@ export default function Hubungi() {
               <li className="lt-box">
                 <QuoteLink kategori="Conveyor & Modifikasi Fasilitas">
                   <span className="lt-box-img">
-                    <img src="/assets/img/projects/bypass-conveyor.jpg" alt="" loading="lazy" />
+                    <Gambar src="/assets/img/projects/bypass-conveyor.jpg" alt="" loading="lazy" sizes="(min-width: 640px) 280px, 50vw" />
                   </span>
                   <strong>Conveyor &amp; Modifikasi Fasilitas</strong>
                 </QuoteLink>
@@ -92,9 +93,9 @@ export default function Hubungi() {
               <li className="lt-box lt-box-wide">
                 <QuoteLink kategori="Pengadaan Produk / Suku Cadang">
                   <span className="lt-box-img lt-box-shelf">
-                    <img src="/assets/img/barang/festo.jpg" alt="" loading="lazy" />
-                    <img src="/assets/img/barang/mitsubishi.jpg" alt="" loading="lazy" />
-                    <img src="/assets/img/barang/makita.jpg" alt="" loading="lazy" />
+                    <Gambar src="/assets/img/barang/festo.jpg" alt="" loading="lazy" sizes="(min-width: 640px) 280px, 50vw" />
+                    <Gambar src="/assets/img/barang/mitsubishi.jpg" alt="" loading="lazy" sizes="(min-width: 640px) 280px, 50vw" />
+                    <Gambar src="/assets/img/barang/makita.jpg" alt="" loading="lazy" sizes="(min-width: 640px) 280px, 50vw" />
                   </span>
                   <strong>Pengadaan &amp; Suku Cadang</strong>
                 </QuoteLink>

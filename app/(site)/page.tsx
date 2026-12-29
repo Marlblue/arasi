@@ -9,6 +9,7 @@ import { serializeJsonLd } from "@/lib/artikel";
 import { produkUnggulan, testimoni } from "@/lib/beranda";
 import { faq } from "@/lib/faq";
 import { getLatestArticles } from "@/lib/sanity/queries";
+import Gambar from "@/components/Gambar";
 
 // Tiga artikel terbaru dari Sanity ikut diperbarui tanpa build ulang.
 export const revalidate = 60;
@@ -26,7 +27,7 @@ export default async function Beranda() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-[#00122E] text-white">
-        <img src="/assets/img/hero-robot-gantri.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" fetchPriority="high" />
+        <Gambar src="/assets/img/hero-robot-gantri.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" fetchPriority="high" sizes="(max-width: 640px) 150vw, 100vw" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#00122E]/55 via-[#001F4B]/50 to-[#00122E]/85" />
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(0,18,46,.55),transparent_70%)]" />
         <div className="wrap py-20 md:py-28 lg:py-32 text-center [text-shadow:0_2px_14px_rgba(0,18,46,.55)]">
@@ -49,100 +50,100 @@ export default async function Beranda() {
           <div className="marquee">
             <div className="marquee-track">
               <div className="marquee-item">
-                <img src="/assets/img/partners/shc.png" alt="PT Shin Heung Indonesia" />
+                <Gambar src="/assets/img/partners/shc.png" alt="PT Shin Heung Indonesia" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/pts.png" alt="Precision Tools Service, Inc." />
+                <Gambar src="/assets/img/partners/pts.png" alt="Precision Tools Service, Inc." sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/kao.png" alt="PT KAO Indonesia" />
+                <Gambar src="/assets/img/partners/kao.png" alt="PT KAO Indonesia" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/lg.png" alt="LG Electronics Indonesia" />
+                <Gambar src="/assets/img/partners/lg.png" alt="LG Electronics Indonesia" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/taci.png" alt="TACI" />
+                <Gambar src="/assets/img/partners/taci.png" alt="TACI" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/ion.png" alt="ION Mobility" />
+                <Gambar src="/assets/img/partners/ion.png" alt="ION Mobility" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/stechoq.png" alt="Stechoq" />
+                <Gambar src="/assets/img/partners/stechoq.png" alt="Stechoq" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/sugity.png" alt="PT Sugity Creatives" />
+                <Gambar src="/assets/img/partners/sugity.png" alt="PT Sugity Creatives" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/epson.png" alt="PT Indonesia Epson Industry" />
+                <Gambar src="/assets/img/partners/epson.png" alt="PT Indonesia Epson Industry" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/arata-hideki.png" alt="Arata Hideki Indonesia" />
+                <Gambar src="/assets/img/partners/arata-hideki.png" alt="Arata Hideki Indonesia" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/comtrust.png" alt="Comtrust Arunika Nusantara" />
+                <Gambar src="/assets/img/partners/comtrust.png" alt="Comtrust Arunika Nusantara" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/duaka.png" alt="PT Duaka Sekawan Sentramukti" />
+                <Gambar src="/assets/img/partners/duaka.png" alt="PT Duaka Sekawan Sentramukti" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/de.png" alt="DE" />
+                <Gambar src="/assets/img/partners/de.png" alt="DE" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/herso.png" alt="Herso" />
+                <Gambar src="/assets/img/partners/herso.png" alt="Herso" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/diageo.png" alt="Diageo" />
+                <Gambar src="/assets/img/partners/diageo.png" alt="Diageo" sizes="152px" />
               </div>
               <div className="marquee-item">
-                <img src="/assets/img/partners/sf-express.png" alt="SF Express" />
+                <Gambar src="/assets/img/partners/sf-express.png" alt="SF Express" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/shc.png" alt="" />
+                <Gambar src="/assets/img/partners/shc.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/pts.png" alt="" />
+                <Gambar src="/assets/img/partners/pts.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/kao.png" alt="" />
+                <Gambar src="/assets/img/partners/kao.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/lg.png" alt="" />
+                <Gambar src="/assets/img/partners/lg.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/taci.png" alt="" />
+                <Gambar src="/assets/img/partners/taci.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/ion.png" alt="" />
+                <Gambar src="/assets/img/partners/ion.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/stechoq.png" alt="" />
+                <Gambar src="/assets/img/partners/stechoq.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/sugity.png" alt="" />
+                <Gambar src="/assets/img/partners/sugity.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/epson.png" alt="" />
+                <Gambar src="/assets/img/partners/epson.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/arata-hideki.png" alt="" />
+                <Gambar src="/assets/img/partners/arata-hideki.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/comtrust.png" alt="" />
+                <Gambar src="/assets/img/partners/comtrust.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/duaka.png" alt="" />
+                <Gambar src="/assets/img/partners/duaka.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/de.png" alt="" />
+                <Gambar src="/assets/img/partners/de.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/herso.png" alt="" />
+                <Gambar src="/assets/img/partners/herso.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/diageo.png" alt="" />
+                <Gambar src="/assets/img/partners/diageo.png" alt="" sizes="152px" />
               </div>
               <div className="marquee-item" aria-hidden="true">
-                <img src="/assets/img/partners/sf-express.png" alt="" />
+                <Gambar src="/assets/img/partners/sf-express.png" alt="" sizes="152px" />
               </div>
             </div>
           </div>
@@ -212,7 +213,7 @@ export default async function Beranda() {
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 m-compact">
             <article className="card flex flex-col">
               <div className="media contain ratio-4-3">
-                <img src="/assets/img/real/mc-ycm-vmc.jpg" alt="Vertical machining center YCM MV106A" loading="lazy" />
+                <Gambar src="/assets/img/real/mc-ycm-vmc.jpg" alt="Vertical machining center YCM MV106A" loading="lazy" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               </div>
               <div className="card-pad flex-1 border-t border-[#E6EAF0]">
                 <h3 className="font-bold text-[#001F4B]">Vertical machining center YCM MV106A BT40</h3>
@@ -221,7 +222,7 @@ export default async function Beranda() {
             </article>
             <article className="card flex flex-col">
               <div className="media contain ratio-4-3">
-                <img src="/assets/img/real/mc-doosan.jpg" alt="CNC milling Doosan DNM 500" loading="lazy" />
+                <Gambar src="/assets/img/real/mc-doosan.jpg" alt="CNC milling Doosan DNM 500" loading="lazy" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               </div>
               <div className="card-pad flex-1 border-t border-[#E6EAF0]">
                 <h3 className="font-bold text-[#001F4B]">CNC milling Doosan DNM 500</h3>
@@ -230,7 +231,7 @@ export default async function Beranda() {
             </article>
             <article className="card flex flex-col">
               <div className="media contain ratio-4-3">
-                <img src="/assets/img/real/mc-hwaeon.jpg" alt="CNC milling Hwa Eon" loading="lazy" />
+                <Gambar src="/assets/img/real/mc-hwaeon.jpg" alt="CNC milling Hwa Eon" loading="lazy" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               </div>
               <div className="card-pad flex-1 border-t border-[#E6EAF0]">
                 <h3 className="font-bold text-[#001F4B]">CNC milling Hwa Eon</h3>
@@ -239,7 +240,7 @@ export default async function Beranda() {
             </article>
             <article className="card flex flex-col">
               <div className="media contain ratio-4-3">
-                <img src="/assets/img/real/mc-wirecut.jpg" alt="Wire-cut EDM Mitsubishi Electric BA-8" loading="lazy" />
+                <Gambar src="/assets/img/real/mc-wirecut.jpg" alt="Wire-cut EDM Mitsubishi Electric BA-8" loading="lazy" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               </div>
               <div className="card-pad flex-1 border-t border-[#E6EAF0]">
                 <h3 className="font-bold text-[#001F4B]">Wire-cut EDM Mitsubishi Electric BA-8</h3>
@@ -248,7 +249,7 @@ export default async function Beranda() {
             </article>
             <article className="card flex flex-col">
               <div className="media contain ratio-4-3">
-                <img src="/assets/img/real/mc-edm.jpg" alt="EDM JS EB606N ZNC" loading="lazy" />
+                <Gambar src="/assets/img/real/mc-edm.jpg" alt="EDM JS EB606N ZNC" loading="lazy" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               </div>
               <div className="card-pad flex-1 border-t border-[#E6EAF0]">
                 <h3 className="font-bold text-[#001F4B]">EDM JS EB606N ZNC</h3>
@@ -257,7 +258,7 @@ export default async function Beranda() {
             </article>
             <article className="card flex flex-col">
               <div className="media contain ratio-4-3">
-                <img src="/assets/img/real/mc-milling.jpg" alt="Milling machine standard SM5" loading="lazy" />
+                <Gambar src="/assets/img/real/mc-milling.jpg" alt="Milling machine standard SM5" loading="lazy" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               </div>
               <div className="card-pad flex-1 border-t border-[#E6EAF0]">
                 <h3 className="font-bold text-[#001F4B]">Milling machine SM5</h3>
@@ -266,7 +267,7 @@ export default async function Beranda() {
             </article>
             <article className="card flex flex-col">
               <div className="media contain ratio-4-3">
-                <img src="/assets/img/real/mc-lathe.jpg" alt="Mesin bubut" loading="lazy" />
+                <Gambar src="/assets/img/real/mc-lathe.jpg" alt="Mesin bubut" loading="lazy" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               </div>
               <div className="card-pad flex-1 border-t border-[#E6EAF0]">
                 <h3 className="font-bold text-[#001F4B]">Mesin bubut</h3>
@@ -275,7 +276,7 @@ export default async function Beranda() {
             </article>
             <article className="card flex flex-col">
               <div className="media contain ratio-4-3">
-                <img src="/assets/img/real/mc-grinder.jpg" alt="Surface grinder Equiptop ESG-JA1224" loading="lazy" />
+                <Gambar src="/assets/img/real/mc-grinder.jpg" alt="Surface grinder Equiptop ESG-JA1224" loading="lazy" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               </div>
               <div className="card-pad flex-1 border-t border-[#E6EAF0]">
                 <h3 className="font-bold text-[#001F4B]">Surface grinder Equiptop ESG-JA1224</h3>
@@ -338,7 +339,7 @@ export default async function Beranda() {
             {produkUnggulan.map((p) => (
               <article key={p.judul} className="card flex flex-col">
                 <div className="media contain ratio-4-3 border-b border-[#E6EAF0]">
-                  <img src={p.gambar} alt={p.alt} loading="lazy" />
+                  <Gambar src={p.gambar} alt={p.alt} loading="lazy" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
                 </div>
                 <div className="card-pad flex-1 flex flex-col">
                   <h3 className="h-card">{p.judul}</h3>

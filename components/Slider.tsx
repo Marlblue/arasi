@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import Gambar from "./Gambar";
+import { posterGambar } from "@/lib/gambar";
 import { slides, type SliderId } from "@/lib/slider";
 
 /**
@@ -109,7 +111,7 @@ export default function Slider({
               {video ? (
                 <video
                   src={`/assets/${s.src}`}
-                  poster={`/assets/img/real/${s.src.split("/").pop()?.replace(".mp4", ".jpg")}`}
+                  poster={posterGambar(`/assets/img/real/${s.src.split("/").pop()?.replace(".mp4", ".jpg")}`)}
                   muted
                   loop
                   playsInline
@@ -119,9 +121,10 @@ export default function Slider({
                   data-slide={k}
                 />
               ) : (
-                <img
+                <Gambar
                   src={`/assets/img/${s.src}`}
                   alt={s.alt}
+                  sizes="(min-width: 1024px) 600px, 100vw"
                   // Slide yang bersebelahan dengan slide aktif dimuat lebih dulu supaya tidak kosong saat digeser.
                   loading={Math.abs(k - i) <= 1 ? "eager" : "lazy"}
                   className={k === 0 ? imgClassName : undefined}

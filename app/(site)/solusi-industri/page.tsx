@@ -3,6 +3,7 @@ import Link from "next/link";
 import KontakSection from "@/components/KontakSection";
 import QuoteLink from "@/components/QuoteLink";
 import Slider from "@/components/Slider";
+import Gambar from "@/components/Gambar";
 
 export const metadata: Metadata = {
   title: "Solusi Industri",
@@ -44,10 +45,10 @@ export default function SolusiIndustri() {
           <figure>
             <div className="grid grid-cols-2 gap-3">
               <div className="media ratio-1 rounded-lg">
-                <img src="/assets/img/real/jig-drl-2-design.jpg" alt="Desain 3D jig assy cover DRL" loading="lazy" />
+                <Gambar src="/assets/img/real/jig-drl-2-design.jpg" alt="Desain 3D jig assy cover DRL" loading="lazy" sizes="(min-width: 1024px) 25vw, 50vw" />
               </div>
               <div className="media ratio-1 rounded-lg">
-                <img src="/assets/img/real/jig-drl-2-mfg.jpg" alt="Jig assy cover DRL hasil manufaktur" loading="lazy" />
+                <Gambar src="/assets/img/real/jig-drl-2-mfg.jpg" alt="Jig assy cover DRL hasil manufaktur" loading="lazy" sizes="(min-width: 1024px) 25vw, 50vw" />
               </div>
             </div>
             <figcaption className="body-sm mt-3">Jig Assy Cover DRL untuk PT Sugity Creatives: desain 3D (kiri) dan unit jadi (kanan).</figcaption>
@@ -128,25 +129,25 @@ export default function SolusiIndustri() {
           <div className="grid grid-cols-2 gap-3">
             <figure>
               <div className="media ratio-1 rounded-lg">
-                <img src="/assets/img/real/folding-pallet.jpg" alt="Folding pallet" loading="lazy" />
+                <Gambar src="/assets/img/real/folding-pallet.jpg" alt="Folding pallet" loading="lazy" sizes="(min-width: 1024px) 25vw, 50vw" />
               </div>
               <figcaption className="body-sm mt-2">Folding pallet · PT Sugity Creatives</figcaption>
             </figure>
             <figure>
               <div className="media ratio-1 rounded-lg">
-                <img src="/assets/img/real/trolley-pipe-ac.jpg" alt="Trolley pipe AC" loading="lazy" />
+                <Gambar src="/assets/img/real/trolley-pipe-ac.jpg" alt="Trolley pipe AC" loading="lazy" sizes="(min-width: 1024px) 25vw, 50vw" />
               </div>
               <figcaption className="body-sm mt-2">Trolley pipe AC · LG Electronics Indonesia</figcaption>
             </figure>
             <figure>
               <div className="media ratio-1 rounded-lg">
-                <img src="/assets/img/real/tools-cabinet.jpg" alt="Tools cabinet stainless" loading="lazy" />
+                <Gambar src="/assets/img/real/tools-cabinet.jpg" alt="Tools cabinet stainless" loading="lazy" sizes="(min-width: 1024px) 25vw, 50vw" />
               </div>
               <figcaption className="body-sm mt-2">Tools cabinet · PT KAO Indonesia</figcaption>
             </figure>
             <figure>
               <div className="media ratio-1 rounded-lg">
-                <img src="/assets/img/real/mc-ycm-vmc.jpg" alt="Vertical machining center YCM MV106A" loading="lazy" className="!object-contain bg-white" />
+                <Gambar src="/assets/img/real/mc-ycm-vmc.jpg" alt="Vertical machining center YCM MV106A" loading="lazy" className="!object-contain bg-white" sizes="(min-width: 1024px) 25vw, 50vw" />
               </div>
               <figcaption className="body-sm mt-2">Vertical machining center di workshop</figcaption>
             </figure>
@@ -157,7 +158,7 @@ export default function SolusiIndustri() {
         <div className="wrap grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           <figure className="lg:order-2">
             <div className="media ratio-4-3 rounded-lg">
-              <img src="/assets/img/projects/bypass-conveyor.jpg" alt="Bypass conveyor dengan belt biru di area produksi" loading="lazy" />
+              <Gambar src="/assets/img/projects/bypass-conveyor.jpg" alt="Bypass conveyor dengan belt biru di area produksi" loading="lazy" sizes="(min-width: 1024px) 25vw, 50vw" />
             </div>
             <figcaption className="body-sm mt-3">Bypass conveyor lini roti lapis dan dorayaki untuk PT Nippon Indosari Corpindo (Sari Roti).</figcaption>
           </figure>

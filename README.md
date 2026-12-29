@@ -58,7 +58,9 @@ public/assets/        Gambar dan video, path-nya sama dengan situs lama
 scripts/              Perakit bundel cPanel, gerbang audit, backup Sanity, server tes browser
 ```
 
-Gambar baru masuk ke `public/assets/img/` dan dirujuk dengan `/assets/img/...`.
+Gambar baru masuk ke `public/assets/img/` dan dirujuk dengan `/assets/img/...` lewat
+`components/Gambar.tsx`. Sesudahnya jalankan `pnpm images:variants` dan commit hasilnya
+(`public/_img/` dan `lib/varianGambar.ts`).
 
 Form kontak dikirim ke `/api/konsultasi`, yang meneruskannya ke Google Sheet dan Telegram
 tim (lihat bagian form di bawah). Selama `KONSULTASI_SCRIPT_URL` belum diisi di server,

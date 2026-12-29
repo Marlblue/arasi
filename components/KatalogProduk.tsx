@@ -3,6 +3,7 @@
 import { useState } from "react";
 import QuoteLink from "@/components/QuoteLink";
 import { barang, kategoriProduk, type KategoriProduk } from "@/lib/produk";
+import Gambar from "./Gambar";
 
 export default function KatalogProduk() {
   const [kategori, setKategori] = useState<KategoriProduk | "all">("all");
@@ -69,7 +70,7 @@ export default function KatalogProduk() {
           {tampil.map((b) => (
             <li key={b.slug} className="card flex flex-col">
               <div className="media contain ratio-1">
-                <img src={`/assets/img/barang/${b.slug}.jpg`} alt={`${b.brand} ${b.nama}`} loading="lazy" />
+                <Gambar src={`/assets/img/barang/${b.slug}.jpg`} alt={`${b.brand} ${b.nama}`} loading="lazy" sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw" />
               </div>
               <div className="px-4 pb-4 pt-3 border-t border-[#E6EAF0] flex-1 flex flex-col">
                 <span className="font-bold text-[#001F4B]">{b.brand}</span>

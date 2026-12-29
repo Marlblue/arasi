@@ -16,6 +16,12 @@ export const site = {
   whatsapp: "",
 };
 
+/**
+ * Pratinjau saat link dibagikan (WhatsApp, LinkedIn) untuk halaman yang tidak punya gambar
+ * sendiri. JPEG 1200x630 karena sebagian aplikasi tidak membaca WebP.
+ */
+export const GAMBAR_BAGIKAN = { url: "/assets/bagikan.jpg", width: 1200, height: 630, alt: site.name };
+
 export function waLink(text: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 }

@@ -8,7 +8,7 @@ import QuoteLink from "@/components/QuoteLink";
 import { formatTanggal, serializeJsonLd } from "@/lib/artikel";
 import { coverSource } from "@/lib/sanity/image";
 import { getAllArticleSlugs, getArticleBySlug, getOtherArticles } from "@/lib/sanity/queries";
-import { site } from "@/lib/site";
+import { GAMBAR_BAGIKAN, site } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -56,7 +56,8 @@ export async function generateMetadata({ params }: PageProps<"/artikel/[slug]">)
       description: ogDeskripsi,
       url: `${site.url}/artikel/${a.slug}`,
       publishedTime: a.publishedAt,
-      ...(sampul && { images: [{ url: sampul.src, width: 1200, height: 630, alt: sampul.alt }] }),
+      // openGraph di sini mengganti seluruh openGraph layout akar, jadi cadangannya ditulis lagi.
+      images: [sampul ? { url: sampul.src, width: 1200, height: 630, alt: sampul.alt } : GAMBAR_BAGIKAN],
     },
     twitter: {
       card: "summary_large_image",

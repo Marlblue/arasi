@@ -123,5 +123,5 @@ test("slider pick to light dimulai dari kondisi sebelum", async ({ page }) => {
   await page.goto("/portofolio");
   const slide = page.locator("#pick-to-light .slide").first();
   await expect(slide.locator(".sl-tag")).toHaveText("Before");
-  await expect(slide.locator("img")).toHaveAttribute("src", /ptl-after\.jpg$/);
+  await expect(slide.locator("img")).toHaveAttribute("src", /ptl-after\.webp/);
 });
