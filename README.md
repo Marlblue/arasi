@@ -108,11 +108,10 @@ Env aplikasi Node.js di cPanel (dan `.env.local` untuk mencoba di laptop):
 ```
 KONSULTASI_SCRIPT_URL=https://script.google.com/macros/s/.../exec
 FORMS_SHARED_SECRET=...   # sama persis dengan Script Property SHARED_SECRET
-OPS_ALERT_WEBHOOK_URL=... # sama dengan secret GitHub bernama sama
+OPS_ALERT_WEBHOOK_URL=...
 ```
 
-`OPS_ALERT_WEBHOOK_URL` di cPanel terpisah dari secret GitHub-nya: secret GitHub cuma dipakai
-deploy.yml. Tanpa env ini di cPanel, kabar form gagal simpan dan error server
+Tanpa `OPS_ALERT_WEBHOOK_URL` di cPanel, kabar form gagal simpan dan error server
 (`instrumentation.ts`) cuma tertulis di log Passenger, tanpa peringatan apa pun.
 
 Nama secret-nya beda di dua tempat, nilainya sama: `FORMS_SHARED_SECRET` di cPanel,
@@ -144,7 +143,7 @@ Backup: `.github/workflows/sanity-backup.yml` menyalin dokumen setiap hari jam 0
 `.github/workflows/deploy.yml` jalan setiap push ke `main`: lint, tes, audit, build di
 runner GitHub (RAM shared hosting tidak cukup untuk `next build`), kirim hasilnya lewat
 rsync, salin berkas statis ke `public_html`, lalu restart Passenger dengan menyentuh
-`tmp/restart.txt`. Hasilnya dikabarkan ke grup Telegram.
+`tmp/restart.txt`. Kalau gagal, workflow-nya merah dan GitHub mengirim email.
 
 Secrets repo (Settings > Secrets and variables > Actions):
 
@@ -189,10 +188,8 @@ di server Linux karena situs ini tidak memakai paket berbinary (sharp sengaja ti
 
 ## Pemantauan
 
-Cek situs hidup (tiap 15 menit), link dan gambar rusak, serta masa berlaku domain
-dijalankan dari repo [`Marlblue/website-ops`](https://github.com/Marlblue/website-ops),
-bersama tiga situs lain, dan kabarnya masuk ke grup Telegram. UptimeRobot memantau
-arasinusa.co.id tiap 5 menit. Repo ini cuma punya CI dan Deploy.
+UptimeRobot memantau arasinusa.co.id tiap 5 menit. Link rusak dan masa berlaku domain tidak
+dipantau otomatis.
 
 ## Kontak resmi (dipakai di seluruh situs, sumbernya `lib/site.ts`)
 
